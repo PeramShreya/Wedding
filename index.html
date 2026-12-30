@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400;1,6..96,500&family=Jost:wght@300;400;500&family=Noto+Serif+Telugu:wght@400;600&display=swap">
 <style>
-  /* Layout: arched wooden double door in a stone frame fills the screen as the cover, then one continuous page: hero with blessing, names and countdown, couple, celebrations, venues. */
+  /* Layout: arched wooden double door in a stone frame, three quarters of the screen tall, as the cover; then one continuous page: hero with blessing, names and countdown, couple, celebrations, venues. */
   :root {
     --ink: #0d2624;
     --ink-2: #143633;
@@ -125,18 +125,17 @@
   /* Door cover: arched double door in a carved stone frame. Opens on click, then the view zooms through the doorway. */
   html.locked, html.locked body { overflow: hidden; height: 100%; }
   #door {
-    --w: min(100vw - 32px, 34rem);
+    --w: min(86vw, 30rem);
     --r: calc(var(--w) / 2 - 12px);
     position: fixed; inset: 0; z-index: 100; overflow: hidden;
-    display: flex; justify-content: center;
-    padding: calc(env(safe-area-inset-top, 0px) + 3.2rem) 16px calc(env(safe-area-inset-bottom, 0px) + 3.6rem);
+    display: flex; justify-content: center; align-items: center;
     background:
       repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 1px, transparent 1px 44px),
       radial-gradient(ellipse at 50% 40%, #1c4c46 0%, var(--ink) 72%);
   }
   #door.open { pointer-events: none; opacity: 0; transition: opacity .8s ease 1.8s; }
   .scene {
-    position: relative; flex: 0 0 var(--w); width: var(--w); height: 100%;
+    position: relative; flex: 0 0 var(--w); width: var(--w); height: 75%;
     transform-origin: 50% 62%;
     transition: transform 1.4s cubic-bezier(.6, 0, .9, .4) .9s;
   }
@@ -223,8 +222,8 @@
   /* Nameplate hung across the doors */
   .plaque {
     position: absolute; left: 50%; top: 46%; z-index: 2;
-    width: calc(100% - 3rem); max-width: 21rem; transform: translate(-50%, -50%);
-    padding: 1.4rem 1.2rem 1.5rem; text-align: center;
+    width: calc(100% - 2.4rem); max-width: 21rem; transform: translate(-50%, -50%);
+    padding: 1.3rem 1rem 1.4rem; text-align: center;
     display: grid; gap: .5rem; justify-items: center;
     background: var(--ink); border: 2px solid var(--brass); border-radius: 6px;
     box-shadow: 0 0 0 4px var(--ink), 0 0 0 5px var(--brass), 0 14px 30px rgba(0,0,0,.55);
@@ -233,7 +232,7 @@
   .door-names {
     font-family: var(--display); font-style: italic; color: var(--lotus);
     display: flex; flex-direction: column; align-items: center;
-    line-height: .95; font-size: clamp(2.2rem, 10vw, 3.2rem);
+    line-height: .95; font-size: clamp(2rem, 9vw, 3rem);
   }
   .door-names .amp { font-size: .42em; color: var(--gold); font-style: normal; margin-block: .1em; }
   .plaque .date-line { font-size: .85rem; }
