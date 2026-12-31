@@ -7,8 +7,8 @@
 <style>
   /* Layout: a tall arched double door in a gold frame centres on a cream cover, sized from the screen so it fits any phone; then one continuous light page: hero with blessing, names and countdown, couple, celebrations, venues. Cream, kumkum red, gold. */
   :root {
-    --bg: #fcf5e9;
-    --bg-2: #f5e6cc;
+    --bg: #fdf8ef;
+    --bg-2: #f9eedd;
     --card: #fffaf1;
     --ink: #3a1118;
     --maroon: #8c1d2f;
@@ -55,10 +55,10 @@
 
   /* Hero: blessing, names, date, countdown */
   .hero { position: relative; overflow: hidden; text-align: center; isolation: isolate; }
-  .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .5; z-index: -2; }
+  .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .4; z-index: -2; }
   .hero::after {
     content: ""; position: absolute; inset: 0; z-index: -1;
-    background: linear-gradient(180deg, rgba(252,245,233,.78) 0%, rgba(252,245,233,.55) 45%, var(--bg) 100%);
+    background: linear-gradient(180deg, rgba(253,248,239,.82) 0%, rgba(253,248,239,.6) 45%, var(--bg) 100%);
   }
   .hero .wrap { display: flex; flex-direction: column; align-items: center; gap: 1rem; padding-block: 1.5rem 4rem; }
   .nav { display: flex; gap: 1.4rem; flex-wrap: wrap; justify-content: center; padding-block: .5rem 1.6rem; }
@@ -142,17 +142,17 @@
   /* Door cover: tall arched double door, sized from the screen. Opens on click, then the view zooms through the doorway. */
   html.locked, html.locked body { overflow: hidden; height: 100%; }
   #door {
-    --w: min(92vw, 30rem, calc((100vh - 6.5rem) * .62));
-    --w: min(92vw, 30rem, calc((100dvh - 6.5rem) * .62));
+    --w: min(96vw, 34rem, calc((100vh - 5rem) * .78));
+    --w: min(96vw, 34rem, calc((100dvh - 5rem) * .78));
     --r: calc(var(--w) / 2 - 12px);
     position: fixed; inset: 0; z-index: 100; overflow: hidden;
     display: flex; justify-content: center; align-items: center;
-    padding: calc(env(safe-area-inset-top, 0px) + 3.6rem) 0 calc(env(safe-area-inset-bottom, 0px) + 2.6rem);
-    background: radial-gradient(ellipse at 50% 36%, #fffaf0 0%, #f6e6c6 68%, #ecd2a0 100%);
+    padding: calc(env(safe-area-inset-top, 0px) + 3.2rem) 0 calc(env(safe-area-inset-bottom, 0px) + 1.8rem);
+    background: radial-gradient(ellipse at 50% 36%, #fffdf7 0%, #fbf0dc 68%, #f3e0bd 100%);
   }
   #door.open { pointer-events: none; opacity: 0; transition: opacity .8s ease 1.8s; }
   .scene {
-    position: relative; flex: 0 0 var(--w); width: var(--w); height: 100%; max-height: 54rem;
+    position: relative; flex: 0 0 var(--w); width: var(--w); height: 100%; max-height: 64rem;
     transform-origin: 50% 62%;
     transition: transform 1.4s cubic-bezier(.6, 0, .9, .4) .9s;
   }
@@ -162,7 +162,7 @@
   .doorway {
     position: absolute; inset: 0; padding: 12px 12px 0;
     border-radius: 999px 999px 0 0;
-    background: linear-gradient(180deg, #f6dc98, #c9962f 55%, #8d6218);
+    background: linear-gradient(180deg, #fbe7b0, #dcb25a 55%, #b88a2c);
     box-shadow: 0 0 0 3px var(--maroon-2), 0 0 0 4px var(--gold-hi), 0 22px 44px rgba(95,15,29,.35);
   }
   .opening { position: relative; height: 100%; border-radius: 999px 999px 0 0; overflow: hidden; }
@@ -172,16 +172,16 @@
     position: absolute; top: 0; left: 0; right: 0; height: var(--r);
     background:
       repeating-conic-gradient(from 270deg at 50% 100%, rgba(201,150,47,.38) 0 6deg, transparent 6deg 12deg),
-      radial-gradient(circle at 50% 100%, #fff8e6, #f0d8a2 82%);
+      radial-gradient(circle at 50% 100%, #fffdf6, #f8ecd0 82%);
   }
   .fan-text { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 .5rem 1rem; display: grid; gap: .2rem; justify-items: center; text-align: center; }
-  .fan-text .eyebrow { font-size: .68rem; letter-spacing: .22em; color: var(--maroon); }
-  .fan-text .telugu { font-size: .85rem; color: var(--maroon-2); font-weight: 600; }
+  .fan-text .eyebrow { font-size: .74rem; letter-spacing: .22em; color: var(--maroon); }
+  .fan-text .telugu { font-size: 1rem; color: var(--maroon-2); font-weight: 600; }
 
   /* The doors, with golden light behind them */
   .leaves {
     position: absolute; top: var(--r); left: 0; right: 0; bottom: 0; perspective: 1500px;
-    background: radial-gradient(ellipse at 50% 65%, #fffbe8 0%, #f6cf6e 42%, #a8741f 100%);
+    background: radial-gradient(ellipse at 50% 65%, #fffdf2 0%, #fbe9b4 45%, #ecce86 100%);
   }
   .transom {
     position: absolute; top: 0; left: 0; right: 0; height: 10px; z-index: 3;
@@ -194,7 +194,7 @@
     transition: transform 1.5s cubic-bezier(.55, .05, .25, 1);
     background:
       repeating-linear-gradient(90deg, rgba(0,0,0,.12) 0 2px, transparent 2px 9px),
-      linear-gradient(180deg, #a02338, var(--maroon-2));
+      linear-gradient(180deg, #b23a4e, #7d1727);
   }
   .leaf.l { left: 0; transform-origin: left center; box-shadow: inset -14px 0 28px rgba(0,0,0,.4); border-right: 1px solid rgba(0,0,0,.5); }
   .leaf.r { right: 0; transform-origin: right center; box-shadow: inset 14px 0 28px rgba(0,0,0,.4); }
@@ -239,7 +239,7 @@
   /* Nameplate hung across the doors */
   .plaque {
     position: absolute; left: 50%; top: 45%; z-index: 2;
-    width: calc(100% - 1.6rem); max-width: 17rem; transform: translate(-50%, -50%);
+    width: calc(100% - 1.4rem); max-width: 22rem; transform: translate(-50%, -50%);
     padding: 1.2rem .9rem 1.3rem; text-align: center;
     display: grid; gap: .45rem; justify-items: center;
     background: var(--card); border: 2px solid var(--gold); border-radius: 6px;
@@ -249,10 +249,10 @@
   .door-names {
     font-family: var(--display); font-style: italic; color: var(--maroon);
     display: flex; flex-direction: column; align-items: center;
-    line-height: .98; font-size: clamp(1.9rem, 8.4vw, 2.7rem);
+    line-height: .98; font-size: clamp(2.2rem, 10vw, 3.3rem);
   }
   .door-names .amp { font-size: .42em; color: var(--gold-d); font-style: normal; margin-block: .1em; }
-  .plaque .date-line { font-size: .78rem; letter-spacing: .22em; color: var(--ink); }
+  .plaque .date-line { font-size: .85rem; letter-spacing: .22em; color: var(--ink); }
   button.btn { background: transparent; font-family: var(--body); cursor: pointer; }
   button.btn:disabled { cursor: default; }
   .plaque .btn { background: var(--maroon); color: var(--card); margin-top: .3rem; padding: 0 1.3rem; }
@@ -262,12 +262,12 @@
   /* Toran of marigold and mango leaves across the top of the screen */
   .toran {
     position: absolute; left: 0; right: 0; z-index: 4; pointer-events: none;
-    top: env(safe-area-inset-top, 0px); height: 46px;
-    border-top: 4px solid var(--gold);
+    top: env(safe-area-inset-top, 0px); height: 38px;
+    border-top: 3px solid var(--gold-hi);
     transition: opacity .6s;
     background:
-      radial-gradient(circle at 50% 0, #f08a1c 0 14px, transparent 15px) 0 0 / 30px 32px repeat-x,
-      radial-gradient(circle at 50% 0, #2f7d46 0 9px, transparent 10px) 15px 14px / 30px 32px repeat-x;
+      radial-gradient(circle at 50% 0, #fbdc94 0 12px, transparent 13px) 0 0 / 28px 28px repeat-x,
+      radial-gradient(circle at 50% 0, #b4d9b0 0 8px, transparent 9px) 14px 11px / 28px 28px repeat-x;
   }
   #door.open .toran { opacity: 0; }
 
@@ -480,7 +480,7 @@
       if (img.getAttribute('src')) return;
       var w = +img.dataset.w || 800, h = +img.dataset.h || 600, label = img.dataset.ph;
       var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '">' +
-        '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e4bf"/><stop offset="1" stop-color="#e3c48c"/></linearGradient></defs>' +
+        '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdf3ea"/><stop offset="1" stop-color="#f4dcd6"/></linearGradient></defs>' +
         '<rect width="100%" height="100%" fill="url(#g)"/>' +
         '<text x="50%" y="50%" fill="#8c1d2f" font-family="Georgia,serif" font-size="' + Math.round(Math.min(w, h) / 14) + '" text-anchor="middle" dominant-baseline="middle">' + label + '</text></svg>';
       img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
