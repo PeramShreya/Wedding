@@ -1,11 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Raghavendra and Mrudula wedding invitation</title>
-<meta name="claude:search" content="A light, bright digital wedding invitation in cream, kumkum red and gold. It opens on an arched red double door with brass studs, a toran and the couple's names on a nameplate. Tapping Open invitation swings the doors apart, starts soft temple-style music, and shows one page with the blessing, names, live countdown, the couple and parents, two celebration cards with directions, and venues. Built for phones, photo slots to replace, music on/off button.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400;1,6..96,500&family=Jost:wght@300;400;500&family=Noto+Serif+Telugu:wght@400;600&display=swap">
 <style>
-  /* Layout: a tall arched double door in a gold frame centres on a cream cover, sized from the screen so it fits any phone; then one continuous light page: hero with blessing, names and countdown, couple, celebrations, venues. Cream, kumkum red, gold. */
   :root {
     --bg: #fdf8ef;
     --bg-2: #f9eedd;
@@ -26,6 +29,7 @@
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
+    margin: 0;
     background: var(--bg);
     color: var(--ink);
     font-family: var(--body);
@@ -53,64 +57,222 @@
   h2 { font-size: clamp(2rem, 6vw, 3.2rem); font-style: italic; line-height: 1.15; color: var(--maroon); }
   h3 { font-size: 1.5rem; line-height: 1.2; }
 
-  /* Hero: blessing, names, date, countdown */
-  .hero { position: relative; overflow: hidden; text-align: center; isolation: isolate; }
-  .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .4; z-index: -2; }
+  /* 1st Page Hero: full viewport with crackers & Bajantrilu */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    text-align: center;
+    isolation: isolate;
+    background: radial-gradient(ellipse at 50% 25%, #fffdf8 0%, #fbf0dc 72%, #f4e2c2 100%);
+  }
+  .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .28; z-index: -3; }
+  #crackers {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -2;
+  }
   .hero::after {
     content: ""; position: absolute; inset: 0; z-index: -1;
-    background: linear-gradient(180deg, rgba(253,248,239,.82) 0%, rgba(253,248,239,.6) 45%, var(--bg) 100%);
+    background: linear-gradient(180deg, rgba(253,248,239,.65) 0%, rgba(253,248,239,.35) 55%, rgba(249,238,221,.92) 100%);
   }
-  .hero .wrap { display: flex; flex-direction: column; align-items: center; gap: 1rem; padding-block: 1.5rem 4rem; }
-  .nav { display: flex; gap: 1.4rem; flex-wrap: wrap; justify-content: center; padding-block: .5rem 1.6rem; }
-  .nav a { text-decoration: none; font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--maroon); padding: .5rem 0; border-bottom: 1px solid transparent; font-weight: 500; }
-  .nav a:hover { border-bottom-color: var(--maroon); }
-  .deity { width: 5.5rem; height: 5.5rem; border-radius: 50%; object-fit: cover; border: 1px solid var(--gold); background: var(--card); }
-  .lead { max-width: 36rem; margin: 0; font-size: 1.1rem; color: var(--muted); }
-  .names { display: flex; flex-direction: column; align-items: center; line-height: 1.08; font-size: clamp(2.1rem, 8vw, 4.6rem); font-style: italic; margin-block: .6rem; color: var(--maroon); }
-  .names .weds { font-family: var(--body); font-style: normal; font-size: .7rem; letter-spacing: .34em; text-transform: uppercase; color: var(--gold-d); margin-block: .9rem; font-weight: 500; }
-  .date-line { font-size: .9rem; letter-spacing: .26em; text-transform: uppercase; font-weight: 500; }
-  .venue-line { color: var(--muted); }
+  .hero .wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .85rem;
+    padding-block: 1.4rem 1rem;
+    position: relative;
+    z-index: 2;
+  }
+  .deity { width: 5.2rem; height: 5.2rem; border-radius: 50%; object-fit: cover; border: 1px solid var(--gold); background: var(--card); }
+  .lead { max-width: 36rem; margin: 0; font-size: 1.05rem; color: var(--muted); }
+  .names { display: flex; flex-direction: column; align-items: center; line-height: 1.08; font-size: clamp(2.1rem, 8vw, 4.4rem); font-style: italic; margin-block: .4rem; color: var(--maroon); }
+  .names .weds { font-family: var(--body); font-style: normal; font-size: .7rem; letter-spacing: .34em; text-transform: uppercase; color: var(--gold-d); margin-block: .75rem; font-weight: 500; }
+  .date-line { font-size: .9rem; letter-spacing: .24em; text-transform: uppercase; font-weight: 500; }
+  .venue-line { color: var(--muted); font-size: .95rem; }
   .btn {
     display: inline-flex; align-items: center; justify-content: center;
-    min-height: 46px; padding: 0 1.6rem; margin-top: .6rem;
+    min-height: 44px; padding: 0 1.5rem; margin-top: .5rem;
     border: 1px solid var(--maroon); color: var(--maroon);
-    text-decoration: none; font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 500;
+    text-decoration: none; font-size: .76rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 500;
     transition: background .2s, color .2s;
   }
   .btn:hover { background: var(--maroon); color: var(--card); }
-  .countdown { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 28rem; margin-top: 1.4rem; }
-  .count-cell { border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold); padding: 1rem .5rem; background: rgba(255,250,241,.7); }
-  .count-cell b { display: block; font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 9vw, 3rem); line-height: 1; font-variant-numeric: tabular-nums; color: var(--maroon); }
-  .count-cell span { font-size: .68rem; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-d); font-weight: 500; }
+  .countdown { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 26rem; margin-top: .8rem; }
+  .count-cell { border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold); padding: .8rem .4rem; background: rgba(255,250,241,.78); }
+  .count-cell b { display: block; font-family: var(--display); font-weight: 400; font-size: clamp(1.8rem, 8vw, 2.8rem); line-height: 1; font-variant-numeric: tabular-nums; color: var(--maroon); }
+  .count-cell span { font-size: .66rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-d); font-weight: 500; }
 
-  /* Couple */
-  .couple { background: var(--bg-2); padding-block: 5rem; }
-  .section-head { text-align: center; display: grid; gap: .6rem; margin-bottom: 2.6rem; }
-  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 2.5rem; }
-  .person { display: grid; gap: 1.1rem; justify-items: center; text-align: center; min-width: 0; }
-  .arch { width: 100%; max-width: 20rem; aspect-ratio: 3 / 4; border-radius: 999px 999px 0 0; overflow: hidden; border: 1px solid var(--gold); padding: 8px; background: var(--card); }
-  .arch img { width: 100%; height: 100%; object-fit: cover; border-radius: 999px 999px 0 0; display: block; }
+  /* Animated Bajantrilu band at bottom of 1st page */
+  .bajantrilu-strip {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding-top: .8rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .4rem;
+    border-top: 1px solid rgba(201, 150, 47, .35);
+    background: linear-gradient(180deg, rgba(253,248,239,.2), rgba(140,29,47,.08));
+  }
+  .musicians {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: clamp(8px, 2.5vw, 28px);
+    width: 100%;
+    max-width: 54rem;
+    padding: 0 10px;
+  }
+  .musician {
+    width: clamp(72px, 21vw, 122px);
+    height: auto;
+    display: block;
+    transform-origin: bottom center;
+  }
+  .scroll-cue {
+    font-size: .68rem;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+    color: var(--maroon);
+    text-decoration: none;
+    padding: .35rem 0 .85rem;
+    opacity: .85;
+  }
+  @keyframes playSway {
+    0%, 100% { transform: rotate(-2deg) translateY(0); }
+    50% { transform: rotate(2.5deg) translateY(-3px); }
+  }
+  @keyframes drumBeat {
+    0%, 100% { transform: scale(1) translateY(0); }
+    25% { transform: scale(1.03, 0.97) translateY(2px); }
+    50% { transform: scale(1) translateY(-2px); }
+    75% { transform: scale(1.02, 0.98) translateY(1px); }
+  }
+  @keyframes cymbalClap {
+    0%, 100% { transform: rotate(0deg) translateY(0); }
+    35% { transform: rotate(-6deg) translateY(-4px); }
+    70% { transform: rotate(5deg) translateY(-1px); }
+  }
+  @keyframes noteFloat {
+    0% { opacity: 0; transform: translate(0, 0) scale(.7); }
+    30% { opacity: .9; }
+    100% { opacity: 0; transform: translate(10px, -24px) scale(1.1); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .musician.nadaswaram { animation: playSway 2.4s ease-in-out infinite; }
+    .musician.thavil { animation: drumBeat 0.9s ease-in-out infinite; }
+    .musician.cymbals { animation: cymbalClap 0.65s ease-in-out infinite; }
+    .musician.nadaswaram-2 { animation: playSway 2.8s ease-in-out infinite reverse; }
+    .note { animation: noteFloat 2.4s ease-out infinite; }
+    .note.n2 { animation-delay: 1.1s; }
+  }
+
+  /* 2nd Page wrapper + Sticky 2nd-page header */
+  .page-two {
+    background: var(--bg-2);
+    border-top: 2px solid var(--gold);
+  }
+  .page-two-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(253, 248, 239, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--gold);
+    box-shadow: 0 4px 16px rgba(58, 17, 24, 0.08);
+  }
+  .page-two-header .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 58px;
+    flex-wrap: wrap;
+  }
+  .page-two-brand {
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--maroon);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .nav {
+    display: flex;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+  }
+  .nav a {
+    text-decoration: none;
+    font-size: .74rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--maroon);
+    padding: .55rem 0;
+    border-bottom: 2px solid transparent;
+    font-weight: 500;
+    transition: border-color .2s, color .2s;
+  }
+  .nav a:hover,
+  .nav a[aria-current="true"] {
+    border-bottom-color: var(--maroon);
+    color: var(--maroon-2);
+  }
+
+  /* Offset anchor targets so the sticky 2nd-page header never covers section titles */
+  section[id] { scroll-margin-top: 72px; }
+
+  .couple { padding-block: 3.5rem 3rem; }
+  .section-head { text-align: center; display: grid; gap: .5rem; margin-bottom: 2.2rem; }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 2rem; }
+  .person {
+    display: grid; gap: .65rem; justify-items: center; text-align: center; min-width: 0;
+    background: var(--card);
+    border: 1px solid var(--gold);
+    padding: 2rem 1.4rem;
+    position: relative;
+  }
+  .person::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(201, 150, 47, .35);
+    pointer-events: none;
+  }
   .person .role { font-size: .72rem; letter-spacing: .24em; text-transform: uppercase; color: var(--gold-d); font-weight: 500; }
-  .person h3 { color: var(--maroon); }
-  .person p { margin: 0; color: var(--muted); }
-  .person p strong { display: block; color: var(--ink); font-weight: 500; margin-top: .15rem; }
-  .solicit { max-width: 34rem; margin: 3rem auto 0; text-align: center; color: var(--muted); font-size: 1.05rem; }
+  .person h3 { color: var(--maroon); font-style: italic; font-size: 1.7rem; }
+  .person p { margin: 0; color: var(--muted); font-size: .95rem; }
+  .person p strong { display: block; color: var(--ink); font-weight: 500; margin-top: .2rem; }
+  .solicit { max-width: 34rem; margin: 2.2rem auto 0; text-align: center; color: var(--muted); font-size: 1rem; }
 
   /* Celebrations */
-  .events { padding-block: 5rem; }
-  .event-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-  .event { border: 1px solid var(--gold); background: var(--card); padding: 2rem 1.4rem; display: grid; gap: .5rem; justify-items: center; text-align: center; min-width: 0; }
+  .events { padding-block: 3rem; background: var(--bg); }
+  .event-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .event { border: 1px solid var(--gold); background: var(--card); padding: 2rem 1.4rem; display: grid; gap: .45rem; justify-items: center; text-align: center; min-width: 0; }
   .event .day { font-size: .75rem; letter-spacing: .24em; text-transform: uppercase; color: var(--gold-d); font-weight: 500; }
-  .event .num { font-family: var(--display); font-size: 5rem; line-height: 1; font-style: italic; color: var(--maroon); }
+  .event .num { font-family: var(--display); font-size: 4.5rem; line-height: 1; font-style: italic; color: var(--maroon); }
   .event .month { font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
-  .event h3 { margin-top: 1rem; color: var(--ink); }
-  .event .time { font-size: 1.15rem; font-variant-numeric: tabular-nums; color: var(--maroon); font-weight: 500; }
+  .event h3 { margin-top: .6rem; color: var(--ink); }
+  .event .time { font-size: 1.1rem; font-variant-numeric: tabular-nums; color: var(--maroon); font-weight: 500; }
   .event address { font-style: normal; color: var(--muted); max-width: 18rem; }
 
   /* Venues */
-  .venues { background: var(--bg-2); padding-block: 5rem; }
-  .venue-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 2.5rem; }
-  .venue { display: grid; gap: .8rem; align-content: start; min-width: 0; }
+  .venues { background: var(--bg-2); padding-block: 3rem 4rem; }
+  .venue-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
+  .venue { display: grid; gap: .7rem; align-content: start; min-width: 0; }
   .venue .tag { font-size: .72rem; letter-spacing: .24em; text-transform: uppercase; color: var(--gold-d); font-weight: 500; }
   .venue .photo { aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--gold); background: var(--card); }
   .venue .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -118,12 +280,12 @@
   .venue .btn { justify-self: start; }
 
   /* Footer */
-  footer { padding-block: 4.5rem 6rem; text-align: center; }
-  footer .wrap { display: grid; gap: .8rem; justify-items: center; }
+  footer { padding-block: 3.5rem 5.5rem; text-align: center; background: var(--bg); }
+  footer .wrap { display: grid; gap: .7rem; justify-items: center; }
   footer .families { font-family: var(--display); font-style: italic; font-size: clamp(1.8rem, 6vw, 2.8rem); line-height: 1.2; color: var(--maroon); }
   footer .families em { color: var(--gold-d); }
 
-  /* Music button, shown after the doors open */
+  /* Music button */
   .music {
     position: fixed; z-index: 60;
     right: max(16px, env(safe-area-inset-right, 0px));
@@ -139,177 +301,199 @@
   .music[aria-pressed="false"] .on { display: none; }
   .music[aria-pressed="false"] .off { display: block; }
 
-  /* Door cover: tall arched double door, sized from the screen. Opens on click, then the view zooms through the doorway. */
+  /* FULL-SCREEN DOOR COVER */
   html.locked, html.locked body { overflow: hidden; height: 100%; }
   #door {
-    --w: min(96vw, 34rem, calc((100vh - 5rem) * .78));
-    --w: min(96vw, 34rem, calc((100dvh - 5rem) * .78));
-    --r: calc(var(--w) / 2 - 12px);
-    position: fixed; inset: 0; z-index: 100; overflow: hidden;
-    display: flex; justify-content: center; align-items: center;
-    padding: calc(env(safe-area-inset-top, 0px) + 3.2rem) 0 calc(env(safe-area-inset-bottom, 0px) + 1.8rem);
-    background: radial-gradient(ellipse at 50% 36%, #fffdf7 0%, #fbf0dc 68%, #f3e0bd 100%);
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    background: var(--maroon-2);
   }
-  #door.open { pointer-events: none; opacity: 0; transition: opacity .8s ease 1.8s; }
+  #door.open { pointer-events: none; opacity: 0; transition: opacity .75s ease 1.5s; }
   .scene {
-    position: relative; flex: 0 0 var(--w); width: var(--w); height: 100%; max-height: 64rem;
-    transform-origin: 50% 62%;
-    transition: transform 1.4s cubic-bezier(.6, 0, .9, .4) .9s;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    transform-origin: 50% 50%;
+    transition: transform 1.2s cubic-bezier(.6, 0, .9, .4) .8s;
   }
-  #door.open .scene { transform: scale(7); }
+  #door.open .scene { transform: scale(1.15); }
 
-  /* Gold frame with arched top */
   .doorway {
-    position: absolute; inset: 0; padding: 12px 12px 0;
-    border-radius: 999px 999px 0 0;
+    position: absolute;
+    inset: 0;
+    padding: 0;
     background: linear-gradient(180deg, #fbe7b0, #dcb25a 55%, #b88a2c);
-    box-shadow: 0 0 0 3px var(--maroon-2), 0 0 0 4px var(--gold-hi), 0 22px 44px rgba(95,15,29,.35);
   }
-  .opening { position: relative; height: 100%; border-radius: 999px 999px 0 0; overflow: hidden; }
+  .opening {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
 
-  /* Fixed half-round panel above the doors: sunburst with the blessing */
   .fanlight {
-    position: absolute; top: 0; left: 0; right: 0; height: var(--r);
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: clamp(130px, 22dvh, 190px);
     background:
-      repeating-conic-gradient(from 270deg at 50% 100%, rgba(201,150,47,.38) 0 6deg, transparent 6deg 12deg),
-      radial-gradient(circle at 50% 100%, #fffdf6, #f8ecd0 82%);
+      repeating-conic-gradient(from 270deg at 50% 100%, rgba(201,150,47,.32) 0 6deg, transparent 6deg 12deg),
+      radial-gradient(circle at 50% 100%, #fffdf6, #f8ecd0 85%);
+    border-bottom: 6px solid var(--gold);
+    box-shadow: 0 4px 16px rgba(0,0,0,.35);
+    z-index: 3;
   }
-  .fan-text { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 .5rem 1rem; display: grid; gap: .2rem; justify-items: center; text-align: center; }
-  .fan-text .eyebrow { font-size: .74rem; letter-spacing: .22em; color: var(--maroon); }
-  .fan-text .telugu { font-size: 1rem; color: var(--maroon-2); font-weight: 600; }
+  .fan-text {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    padding: calc(env(safe-area-inset-top, 0px) + 2.6rem) 1rem 1rem;
+    display: grid; gap: .25rem; justify-items: center; text-align: center;
+  }
+  .fan-text .eyebrow { font-size: .78rem; letter-spacing: .24em; color: var(--maroon); }
+  .fan-text .telugu { font-size: clamp(1rem, 4.2vw, 1.3rem); color: var(--maroon-2); font-weight: 600; }
 
-  /* The doors, with golden light behind them */
   .leaves {
-    position: absolute; top: var(--r); left: 0; right: 0; bottom: 0; perspective: 1500px;
-    background: radial-gradient(ellipse at 50% 65%, #fffdf2 0%, #fbe9b4 45%, #ecce86 100%);
+    position: absolute;
+    top: clamp(130px, 22dvh, 190px);
+    left: 0; right: 0; bottom: 0;
+    perspective: 1800px;
+    background: radial-gradient(ellipse at 50% 45%, #fffdf2 0%, #fbe9b4 45%, #ecce86 100%);
   }
   .transom {
-    position: absolute; top: 0; left: 0; right: 0; height: 10px; z-index: 3;
+    position: absolute; top: 0; left: 0; right: 0; height: 10px; z-index: 4;
     background: linear-gradient(180deg, var(--gold-hi), var(--gold) 60%, #7a5412);
-    box-shadow: 0 2px 4px rgba(0,0,0,.4);
+    box-shadow: 0 2px 5px rgba(0,0,0,.45);
   }
   .leaf {
     position: absolute; top: 0; bottom: 0; width: 50%;
     backface-visibility: hidden;
-    transition: transform 1.5s cubic-bezier(.55, .05, .25, 1);
+    transition: transform 1.4s cubic-bezier(.55, .05, .25, 1);
     background:
-      repeating-linear-gradient(90deg, rgba(0,0,0,.12) 0 2px, transparent 2px 9px),
-      linear-gradient(180deg, #b23a4e, #7d1727);
+      repeating-linear-gradient(90deg, rgba(0,0,0,.1) 0 2px, transparent 2px 10px),
+      linear-gradient(180deg, #a62b3f, #6e1221);
   }
-  .leaf.l { left: 0; transform-origin: left center; box-shadow: inset -14px 0 28px rgba(0,0,0,.4); border-right: 1px solid rgba(0,0,0,.5); }
-  .leaf.r { right: 0; transform-origin: right center; box-shadow: inset 14px 0 28px rgba(0,0,0,.4); }
-  #door.open .leaf.l { transform: rotateY(100deg); }
-  #door.open .leaf.r { transform: rotateY(-100deg); }
+  .leaf.l { left: 0; transform-origin: left center; box-shadow: inset -18px 0 36px rgba(0,0,0,.42); border-right: 1px solid rgba(0,0,0,.55); }
+  .leaf.r { right: 0; transform-origin: right center; box-shadow: inset 18px 0 36px rgba(0,0,0,.42); }
+  #door.open .leaf.l { transform: rotateY(105deg); }
+  #door.open .leaf.r { transform: rotateY(-105deg); }
 
-  /* Carved panels with a diamond lattice, brass strap and studs */
   .pnl {
-    position: absolute; left: 17%; right: 17%;
+    position: absolute; left: 12%; right: 12%;
     border: 2px solid var(--gold);
     background:
-      linear-gradient(45deg, transparent 47%, rgba(243,213,138,.4) 48% 52%, transparent 53%) 0 0 / 14px 14px,
-      linear-gradient(-45deg, transparent 47%, rgba(243,213,138,.4) 48% 52%, transparent 53%) 0 0 / 14px 14px,
+      linear-gradient(45deg, transparent 47%, rgba(243,213,138,.36) 48% 52%, transparent 53%) 0 0 / 16px 16px,
+      linear-gradient(-45deg, transparent 47%, rgba(243,213,138,.36) 48% 52%, transparent 53%) 0 0 / 16px 16px,
       rgba(0,0,0,.14);
-    box-shadow: inset 0 0 0 4px var(--maroon-2), inset 0 0 0 5px rgba(243,213,138,.6);
+    box-shadow: inset 0 0 0 4px var(--maroon-2), inset 0 0 0 5px rgba(243,213,138,.55);
   }
-  .pnl.t { top: 5%; height: 38%; border-radius: 999px 999px 0 0; }
-  .pnl.b { top: 55%; height: 37%; }
+  .pnl.t { top: 6%; height: 36%; border-radius: 999px 999px 0 0; }
+  .pnl.b { top: 55%; height: 36%; }
   .strap {
-    position: absolute; left: 0; right: 0; top: 46%; height: 12px;
+    position: absolute; left: 0; right: 0; top: 47%; height: 14px;
     background: linear-gradient(180deg, var(--gold-hi), var(--gold) 55%, #7a5412);
-    box-shadow: 0 2px 3px rgba(0,0,0,.4);
+    box-shadow: 0 2px 4px rgba(0,0,0,.45);
   }
   .strap::after {
     content: ""; position: absolute; inset: 0;
-    background: radial-gradient(circle at 50% 50%, #4a2e08 0 1.5px, transparent 2px) 0 0 / 20px 12px;
+    background: radial-gradient(circle at 50% 50%, #4a2e08 0 2px, transparent 2.5px) 0 0 / 24px 14px;
   }
   .stud-col {
     position: absolute; top: 3%; bottom: 3%; width: 12px;
-    background: radial-gradient(circle at 50% 50%, var(--gold-hi) 0 2px, var(--gold) 3px 5px, transparent 6px) 0 0 / 12px 36px repeat-y;
+    background: radial-gradient(circle at 50% 50%, var(--gold-hi) 0 2px, var(--gold) 3px 5px, transparent 6px) 0 0 / 12px 38px repeat-y;
   }
-  .stud-col.a { left: 3px; }
-  .stud-col.b { right: 3px; }
+  .stud-col.a { left: 4px; }
+  .stud-col.b { right: 4px; }
   .ring {
-    position: absolute; top: 87%; width: 34px; height: 34px; margin-top: -17px;
+    position: absolute; top: 82%; width: 38px; height: 38px; margin-top: -19px;
     border-radius: 50%; border: 4px solid var(--gold);
-    box-shadow: 0 2px 4px rgba(0,0,0,.5), inset 0 0 0 2px rgba(0,0,0,.2);
+    box-shadow: 0 2px 5px rgba(0,0,0,.5), inset 0 0 0 2px rgba(0,0,0,.22);
   }
-  .leaf.l .ring { right: 14px; }
-  .leaf.r .ring { left: 14px; }
+  .leaf.l .ring { right: 16px; }
+  .leaf.r .ring { left: 16px; }
 
-  /* Nameplate hung across the doors */
   .plaque {
-    position: absolute; left: 50%; top: 45%; z-index: 2;
-    width: calc(100% - 1.4rem); max-width: 22rem; transform: translate(-50%, -50%);
-    padding: 1.2rem .9rem 1.3rem; text-align: center;
-    display: grid; gap: .45rem; justify-items: center;
-    background: var(--card); border: 2px solid var(--gold); border-radius: 6px;
-    box-shadow: 0 0 0 4px var(--card), 0 0 0 5px var(--gold), 0 14px 30px rgba(60,10,20,.45);
-    transition: opacity .6s, transform .6s;
+    position: absolute; left: 50%; top: 45%; z-index: 4;
+    width: min(88vw, 24rem); transform: translate(-50%, -50%);
+    padding: 1.5rem 1.2rem 1.6rem; text-align: center;
+    display: grid; gap: .55rem; justify-items: center;
+    background: var(--card); border: 2px solid var(--gold); border-radius: 8px;
+    box-shadow: 0 0 0 5px var(--card), 0 0 0 7px var(--gold), 0 18px 40px rgba(45,6,14,.55);
+    transition: opacity .55s, transform .55s;
   }
   .door-names {
     font-family: var(--display); font-style: italic; color: var(--maroon);
     display: flex; flex-direction: column; align-items: center;
-    line-height: .98; font-size: clamp(2.2rem, 10vw, 3.3rem);
+    line-height: 1; font-size: clamp(2.2rem, 10vw, 3.2rem);
   }
-  .door-names .amp { font-size: .42em; color: var(--gold-d); font-style: normal; margin-block: .1em; }
-  .plaque .date-line { font-size: .85rem; letter-spacing: .22em; color: var(--ink); }
+  .door-names .amp { font-size: .45em; color: var(--gold-d); font-style: normal; margin-block: .12em; }
+  .plaque .date-line { font-size: .88rem; letter-spacing: .22em; color: var(--ink); }
   button.btn { background: transparent; font-family: var(--body); cursor: pointer; }
   button.btn:disabled { cursor: default; }
-  .plaque .btn { background: var(--maroon); color: var(--card); margin-top: .3rem; padding: 0 1.3rem; }
+  .plaque .btn { background: var(--maroon); color: var(--card); margin-top: .35rem; padding: 0 1.6rem; min-height: 46px; }
   .plaque .btn:hover { background: var(--maroon-2); color: var(--card); }
   #door.open .plaque { opacity: 0; transform: translate(-50%, -50%) scale(.9); }
 
-  /* Toran of marigold and mango leaves across the top of the screen */
   .toran {
-    position: absolute; left: 0; right: 0; z-index: 4; pointer-events: none;
+    position: absolute; left: 0; right: 0; z-index: 5; pointer-events: none;
     top: env(safe-area-inset-top, 0px); height: 38px;
     border-top: 3px solid var(--gold-hi);
-    transition: opacity .6s;
+    transition: opacity .5s;
     background:
       radial-gradient(circle at 50% 0, #fbdc94 0 12px, transparent 13px) 0 0 / 28px 28px repeat-x,
       radial-gradient(circle at 50% 0, #b4d9b0 0 8px, transparent 9px) 14px 11px / 28px 28px repeat-x;
   }
   #door.open .toran { opacity: 0; }
 
-  /* Steps and oil lamps */
-  .step {
-    position: absolute; left: -4%; right: -4%; top: 100%; height: 12px;
-    background: linear-gradient(180deg, #d8c39a, #b49c6c); border-radius: 3px;
-    box-shadow: 0 6px 0 -2px #9a8458;
-  }
-  .diya { position: absolute; top: 100%; width: 28px; height: 13px; transform: translateY(-100%); z-index: 5; }
-  .diya.l { left: -14px; }
-  .diya.r { right: -14px; }
+  .diya { position: absolute; bottom: calc(env(safe-area-inset-bottom, 0px) + 14px); width: 32px; height: 15px; z-index: 5; }
+  .diya.l { left: 16px; }
+  .diya.r { right: 16px; }
   .diya::before {
-    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 13px;
-    border-radius: 0 0 28px 28px; background: linear-gradient(180deg, var(--gold-hi), var(--gold) 60%, #7a5412);
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 14px;
+    border-radius: 0 0 30px 30px; background: linear-gradient(180deg, var(--gold-hi), var(--gold) 60%, #7a5412);
   }
   .diya i {
-    position: absolute; bottom: 11px; left: 50%; width: 9px; height: 17px; margin-left: -4.5px;
+    position: absolute; bottom: 12px; left: 50%; width: 10px; height: 18px; margin-left: -5px;
     border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; transform-origin: 50% 100%;
     background: radial-gradient(ellipse at 50% 70%, #fff6c8 0 20%, #ffb62e 55%, #ff7a18 100%);
-    box-shadow: 0 0 12px 4px rgba(255,170,40,.55);
+    box-shadow: 0 0 14px 5px rgba(255,170,40,.6);
   }
   @keyframes flicker {
     0%, 100% { transform: scale(1, 1); }
-    50% { transform: scale(.92, 1.14) translateX(1px); }
+    50% { transform: scale(.92, 1.15) translateX(1px); }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .diya i { animation: flicker 1.6s ease-in-out infinite; }
-    .diya.r i { animation-delay: -.8s; }
+    .diya i { animation: flicker 1.5s ease-in-out infinite; }
+    .diya.r i { animation-delay: -.75s; }
+  }
+
+  @media (min-width: 768px) {
+    .scene { max-width: 44rem; }
+    #door { background: radial-gradient(ellipse at 50% 40%, #fffdf7 0%, #f7e6c4 100%); }
+    .doorway { border-radius: 16px 16px 0 0; box-shadow: 0 24px 60px rgba(95,15,29,.35); }
   }
 
   @media (max-width: 640px) {
     .pair, .event-grid, .venue-list { grid-template-columns: 1fr; }
-    .couple, .events, .venues { padding-block: 3.5rem; }
-    .arch { max-width: 17rem; }
+    .couple, .events, .venues { padding-block: 2.8rem; }
+    .page-two-header .wrap { justify-content: center; padding-block: .35rem; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .btn { transition: none; }
     #door, .leaf, .plaque, .toran, .scene { transition: none; }
+    .musician, .note { animation: none; }
   }
 </style>
+</head>
+<body>
 
 <div id="door" role="dialog" aria-label="Wedding invitation cover">
   <div class="toran" aria-hidden="true"></div>
@@ -342,7 +526,6 @@
         </div>
       </div>
     </div>
-    <div class="step" aria-hidden="true"></div>
     <div class="diya l" aria-hidden="true"><i></i></div>
     <div class="diya r" aria-hidden="true"><i></i></div>
   </div>
@@ -353,15 +536,10 @@
   <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
 </button>
 
-<header class="hero">
-  <!-- Replace each data-ph image by adding a src="your-image.jpg" attribute -->
-  <img class="hero-img" data-ph="Hero photo, landscape" data-w="1600" data-h="1000" alt="">
+<!-- 1ST PAGE: Blessing, Names, Countdown, Wedding Crackers, Animated Bajantrilu -->
+<header class="hero" id="top">
+  <canvas id="crackers" aria-hidden="true"></canvas>
   <div class="wrap">
-    <nav class="nav" aria-label="Sections">
-      <a href="#couple">The couple</a>
-      <a href="#celebrations">Celebrations</a>
-      <a href="#venues">Venues</a>
-    </nav>
     <img class="deity" data-ph="Deity" data-w="240" data-h="240" alt="Lord Ganesha">
     <div class="telugu">శ్రీరస్తు · శుభమస్తు · అవిఘ్నమస్తు</div>
     <div class="eyebrow">With the blessings of the elders</div>
@@ -377,9 +555,90 @@
       <div class="count-cell"><b id="cd-m">–</b><span>Minutes</span></div>
     </div>
   </div>
+
+  <!-- Animated Bajantrilu Musicians (4 musicians: 2 Nadaswaram, 1 Thavil, 1 Cymbals/Taalam) -->
+  <div class="bajantrilu-strip" aria-hidden="true">
+    <div class="musicians">
+      <!-- 1. Nadaswaram Player -->
+      <svg class="musician nadaswaram" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g class="note" fill="#c9962f"><text x="86" y="34" font-size="14">♪</text></g>
+        <g class="note n2" fill="#8c1d2f"><text x="98" y="46" font-size="12">♫</text></g>
+        <ellipse cx="48" cy="24" rx="15" ry="9" fill="#8c1d2f"/>
+        <ellipse cx="48" cy="21" rx="12" ry="5" fill="#c9962f"/>
+        <circle cx="48" cy="34" r="10" fill="#5f0f1d"/>
+        <path d="M30 88 C30 56, 38 46, 48 46 C58 46, 66 56, 66 88 Z" fill="#fdf8ef" stroke="#8c1d2f" stroke-width="2"/>
+        <path d="M32 62 C44 68, 56 64, 65 78" stroke="#c9962f" stroke-width="5" stroke-linecap="round"/>
+        <rect x="30" y="86" width="36" height="24" rx="3" fill="#fffaf1" stroke="#c9962f" stroke-width="2"/>
+        <line x1="30" y1="104" x2="66" y2="104" stroke="#8c1d2f" stroke-width="3"/>
+        <line x1="54" y1="52" x2="96" y2="44" stroke="#96651a" stroke-width="4" stroke-linecap="round"/>
+        <polygon points="94,44 108,35 110,51" fill="#c9962f"/>
+        <path d="M52 58 L70 50" stroke="#5f0f1d" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+
+      <!-- 2. Thavil Drummer -->
+      <svg class="musician thavil" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g class="note" fill="#c9962f"><text x="20" y="34" font-size="13">♪</text></g>
+        <ellipse cx="60" cy="24" rx="15" ry="9" fill="#8c1d2f"/>
+        <ellipse cx="60" cy="21" rx="12" ry="5" fill="#c9962f"/>
+        <circle cx="60" cy="34" r="10" fill="#5f0f1d"/>
+        <path d="M40 88 C40 54, 48 45, 60 45 C72 45, 80 54, 80 88 Z" fill="#fdf8ef" stroke="#8c1d2f" stroke-width="2"/>
+        <rect x="40" y="86" width="40" height="24" rx="3" fill="#fffaf1" stroke="#c9962f" stroke-width="2"/>
+        <line x1="40" y1="104" x2="80" y2="104" stroke="#8c1d2f" stroke-width="3"/>
+        <ellipse cx="60" cy="70" rx="26" ry="15" fill="#8c1d2f" stroke="#c9962f" stroke-width="3"/>
+        <ellipse cx="36" cy="70" rx="6" ry="13" fill="#f3d58a" stroke="#96651a" stroke-width="2"/>
+        <ellipse cx="84" cy="70" rx="6" ry="13" fill="#f3d58a" stroke="#96651a" stroke-width="2"/>
+        <path d="M42 58 L48 82 M54 56 L60 84 M66 56 L72 82" stroke="#f3d58a" stroke-width="1.8"/>
+        <path d="M44 54 L36 67" stroke="#5f0f1d" stroke-width="4" stroke-linecap="round"/>
+        <path d="M76 54 L84 67" stroke="#5f0f1d" stroke-width="4" stroke-linecap="round"/>
+        <line x1="84" y1="67" x2="94" y2="57" stroke="#c9962f" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+
+      <!-- 3. Cymbals / Taalam Player (new musician) -->
+      <svg class="musician cymbals" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g class="note n2" fill="#c9962f"><text x="54" y="24" font-size="13">♫</text></g>
+        <ellipse cx="60" cy="26" rx="14" ry="8" fill="#c9962f"/>
+        <circle cx="60" cy="36" r="9.5" fill="#5f0f1d"/>
+        <path d="M42 88 C42 56, 50 47, 60 47 C70 47, 78 56, 78 88 Z" fill="#fdf8ef" stroke="#8c1d2f" stroke-width="2"/>
+        <rect x="42" y="86" width="36" height="24" rx="3" fill="#fffaf1" stroke="#c9962f" stroke-width="2"/>
+        <line x1="42" y1="104" x2="78" y2="104" stroke="#8c1d2f" stroke-width="3"/>
+        <!-- Arms & Brass Cymbals -->
+        <path d="M45 58 L38 72 L52 74" stroke="#5f0f1d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M75 58 L82 72 L68 74" stroke="#5f0f1d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="53" cy="73" rx="10" ry="4.5" transform="rotate(-18 53 73)" fill="#f3d58a" stroke="#96651a" stroke-width="1.8"/>
+        <ellipse cx="67" cy="73" rx="10" ry="4.5" transform="rotate(18 67 73)" fill="#f3d58a" stroke="#96651a" stroke-width="1.8"/>
+      </svg>
+
+      <!-- 4. Nadaswaram Player (mirrored) -->
+      <svg class="musician nadaswaram-2" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" style="transform: scaleX(-1);">
+        <g class="note" fill="#c9962f"><text x="86" y="34" font-size="14">♪</text></g>
+        <ellipse cx="48" cy="24" rx="15" ry="9" fill="#8c1d2f"/>
+        <ellipse cx="48" cy="21" rx="12" ry="5" fill="#c9962f"/>
+        <circle cx="48" cy="34" r="10" fill="#5f0f1d"/>
+        <path d="M30 88 C30 56, 38 46, 48 46 C58 46, 66 56, 66 88 Z" fill="#fdf8ef" stroke="#8c1d2f" stroke-width="2"/>
+        <path d="M32 62 C44 68, 56 64, 65 78" stroke="#c9962f" stroke-width="5" stroke-linecap="round"/>
+        <rect x="30" y="86" width="36" height="24" rx="3" fill="#fffaf1" stroke="#c9962f" stroke-width="2"/>
+        <line x1="30" y1="104" x2="66" y2="104" stroke="#8c1d2f" stroke-width="3"/>
+        <line x1="54" y1="52" x2="96" y2="44" stroke="#96651a" stroke-width="4" stroke-linecap="round"/>
+        <polygon points="94,44 108,35 110,51" fill="#c9962f"/>
+        <path d="M52 58 L70 50" stroke="#5f0f1d" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <a class="scroll-cue" href="#couple">↓ Scroll for Details ↓</a>
+  </div>
 </header>
 
-<main>
+<!-- 2ND PAGE: Sticky Header + The Couple + Celebrations + Venues -->
+<main class="page-two" id="page-two">
+  <header class="page-two-header" aria-label="2nd page navigation">
+    <div class="wrap">
+      <nav class="nav" aria-label="Sections">
+        <a href="#couple" data-nav="couple">The couple</a>
+        <a href="#celebrations" data-nav="celebrations">Celebrations</a>
+        <a href="#venues" data-nav="venues">Venues</a>
+      </nav>
+    </div>
+  </header>
+
   <section class="couple" id="couple">
     <div class="wrap">
       <div class="section-head">
@@ -388,19 +647,13 @@
       </div>
       <div class="pair">
         <div class="person">
-          <div class="arch"><img data-ph="Groom portrait" data-w="600" data-h="800" alt="Portrait of Dr. Peram Raghavendra"></div>
-          <div>
-            <div class="role">The groom</div>
-            <h3>Dr. Peram Raghavendra</h3>
-          </div>
+          <div class="role">The groom</div>
+          <h3>Dr. Peram Raghavendra</h3>
           <p>Son of<strong>Sri [Father's name] Peram &amp; Smt. [Mother's name] Peram</strong></p>
         </div>
         <div class="person">
-          <div class="arch"><img data-ph="Bride portrait" data-w="600" data-h="800" alt="Portrait of Dr. Mrudula Talluri"></div>
-          <div>
-            <div class="role">The bride</div>
-            <h3>Dr. Mrudula Talluri</h3>
-          </div>
+          <div class="role">The bride</div>
+          <h3>Dr. Mrudula Talluri</h3>
           <p>Daughter of<strong>Sri [Father's name] Talluri &amp; Smt. [Mother's name] Talluri</strong></p>
         </div>
       </div>
@@ -474,7 +727,7 @@
 </footer>
 
 <script>
-  // Placeholder images: any <img data-ph> without a src gets a labelled placeholder until you add your own.
+  // Placeholder images
   (function () {
     document.querySelectorAll('img[data-ph]').forEach(function (img) {
       if (img.getAttribute('src')) return;
@@ -487,15 +740,123 @@
     });
   })();
 
-  // Music. To use your own song, put its file next to this page and set MUSIC_URL, e.g. 'song.mp3'.
-  // With MUSIC_URL empty, a soft temple-style tune (drone plus bell plucks in raga Mohanam) is generated in the browser.
+  // Festive Wedding Crackers animation on 1st page (multi-burst + trailing sparks)
+  (function () {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) return;
+    var canvas = document.getElementById('crackers');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    var particles = [];
+    var colors = ['#c9962f', '#e8a838', '#8c1d2f', '#d9534f', '#f3d58a', '#ff8c24'];
+
+    function resize() {
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    function burst(x, y, count) {
+      var color = colors[Math.floor(Math.random() * colors.length)];
+      var ringColor = colors[Math.floor(Math.random() * colors.length)];
+      for (var i = 0; i < count; i++) {
+        var angle = (Math.PI * 2 * i) / count + (Math.random() * 0.25);
+        var speed = 1.1 + Math.random() * 2.9;
+        particles.push({
+          x: x, y: y,
+          px: x, py: y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          radius: 1.6 + Math.random() * 2.1,
+          color: i % 3 === 0 ? ringColor : color,
+          decay: 0.01 + Math.random() * 0.012
+        });
+      }
+    }
+
+    // Initial celebratory bursts on load
+    setTimeout(function () {
+      burst(canvas.width * 0.2, canvas.height * 0.22, 34);
+      burst(canvas.width * 0.8, canvas.height * 0.24, 34);
+    }, 350);
+
+    var lastBurst = 0;
+    function loop(ts) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (ts - lastBurst > 750 + Math.random() * 550) {
+        lastBurst = ts;
+        var bx = canvas.width * (0.08 + Math.random() * 0.84);
+        var by = canvas.height * (0.08 + Math.random() * 0.42);
+        burst(bx, by, 28 + Math.floor(Math.random() * 18));
+        if (Math.random() > 0.55) {
+          burst(canvas.width * (0.12 + Math.random() * 0.76), canvas.height * (0.12 + Math.random() * 0.36), 22);
+        }
+      }
+      for (var i = particles.length - 1; i >= 0; i--) {
+        var p = particles[i];
+        p.px = p.x;
+        p.py = p.y;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vx *= 0.985;
+        p.vy = p.vy * 0.985 + 0.04;
+        p.alpha -= p.decay;
+        if (p.alpha <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.strokeStyle = p.color;
+        ctx.lineWidth = p.radius * 0.85;
+        ctx.beginPath();
+        ctx.moveTo(p.px, p.py);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+        ctx.fillStyle = '#fff5cc';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius * 0.65, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  })();
+
+  // Highlight active section in the sticky 2nd-page header
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('.page-two-header .nav a[data-nav]'));
+    var sections = links.map(function (a) { return document.getElementById(a.dataset.nav); }).filter(Boolean);
+    function setActive(id) {
+      links.forEach(function (a) {
+        if (a.dataset.nav === id) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    }
+    if ('IntersectionObserver' in window && sections.length) {
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        });
+      }, { rootMargin: '-25% 0px -60% 0px' });
+      sections.forEach(function (sec) { obs.observe(sec); });
+    }
+    links.forEach(function (a) {
+      a.addEventListener('click', function () { setActive(a.dataset.nav); });
+    });
+  })();
+
+  // Music
   var MUSIC_URL = '';
   var Music = (function () {
     var on = false, started = false, audio = null, ctx = null, master = null, wet = null, timer = null;
     var next = 0, step = 4, count = 0;
-    var BASE = 261.63;                                   // Sa
-    var SCALE = [-12, -10, -8, -5, -3, 0, 2, 4, 7, 9, 12, 14, 16, 19]; // Mohanam: Sa Re Ga Pa Dha, semitones from Sa
-    var SA = [0, 5, 10];                                 // positions of Sa in SCALE
+    var BASE = 261.63;
+    var SCALE = [-12, -10, -8, -5, -3, 0, 2, 4, 7, 9, 12, 14, 16, 19];
+    var SA = [0, 5, 10];
 
     function impulse(c) {
       var len = c.sampleRate * 2.4, buf = c.createBuffer(2, len, c.sampleRate);
@@ -524,7 +885,7 @@
         var move = roll < 0.3 ? 0 : roll < 0.65 ? 1 : roll < 0.9 ? -1 : (Math.random() < .5 ? 2 : -2);
         step = Math.max(2, Math.min(SCALE.length - 1, step + move));
         count++;
-        if (count % 9 === 0) {                           // phrase end: settle on Sa
+        if (count % 9 === 0) {
           var best = SA[0];
           SA.forEach(function (p) { if (Math.abs(p - step) < Math.abs(best - step)) best = p; });
           step = best;
@@ -585,7 +946,7 @@
     return { play: play, pause: pause, isOn: function () { return on; } };
   })();
 
-  // Door cover: doors swing open, the view zooms through, music starts, then the page scrolls freely.
+  // Door cover
   (function () {
     var door = document.getElementById('door');
     var btn = document.getElementById('door-open');
@@ -604,7 +965,7 @@
         door.hidden = true;
         root.classList.remove('locked');
         window.scrollTo(0, 0);
-      }, reduce ? 50 : 2700);
+      }, reduce ? 50 : 2250);
     });
     mbtn.addEventListener('click', function () {
       if (Music.isOn()) { Music.pause(); mbtn.setAttribute('aria-pressed', 'false'); mbtn.setAttribute('aria-label', 'Play music'); }
@@ -612,7 +973,7 @@
     });
   })();
 
-  // Countdown to the wedding muhurtham, 24 February 2027, 12:05 PM IST.
+  // Countdown
   (function () {
     var box = document.getElementById('countdown');
     var target = new Date(box.dataset.date).getTime();
@@ -627,3 +988,5 @@
     setInterval(tick, 30000);
   })();
 </script>
+</body>
+</html>
