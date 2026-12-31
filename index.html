@@ -26,7 +26,7 @@
     --telugu: 'Noto Serif Telugu', 'Nirmala UI', serif;
     color-scheme: light;
   }
-  * { box-sizing: border-box; }
+  *, *::before, *::after { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
     margin: 0;
@@ -57,7 +57,7 @@
   h2 { font-size: clamp(2rem, 6vw, 3.2rem); font-style: italic; line-height: 1.15; color: var(--maroon); }
   h3 { font-size: 1.5rem; line-height: 1.2; }
 
-  /* 1st Page Hero: full viewport with crackers & Bajantrilu */
+  /* 1st Page Hero: full viewport with rich Toranam canopy, centered 3/4th countdown, crackers & Bajantrilu */
   .hero {
     position: relative;
     min-height: 100vh;
@@ -70,7 +70,6 @@
     isolation: isolate;
     background: radial-gradient(ellipse at 50% 25%, #fffdf8 0%, #fbf0dc 72%, #f4e2c2 100%);
   }
-  .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .28; z-index: -3; }
   #crackers {
     position: absolute;
     inset: 0;
@@ -81,23 +80,69 @@
   }
   .hero::after {
     content: ""; position: absolute; inset: 0; z-index: -1;
-    background: linear-gradient(180deg, rgba(253,248,239,.65) 0%, rgba(253,248,239,.35) 55%, rgba(249,238,221,.92) 100%);
+    background: linear-gradient(180deg, rgba(253,248,239,.68) 0%, rgba(253,248,239,.38) 55%, rgba(249,238,221,.92) 100%);
   }
+
+  /* Lush, full-width Mango Leaf & Marigold Toranam Canopy */
+  .toran-canopy {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    line-height: 0;
+    pointer-events: none;
+    filter: drop-shadow(0 4px 8px rgba(95, 15, 29, 0.16));
+  }
+  .toran-canopy svg {
+    width: 100%;
+    height: clamp(64px, 11vw, 94px);
+    display: block;
+  }
+  @keyframes toranBreeze {
+    0%, 100% { transform: translateY(0) skewX(0deg); }
+    50% { transform: translateY(2px) skewX(0.6deg); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .toran-canopy { animation: toranBreeze 4.2s ease-in-out infinite; }
+  }
+
   .hero .wrap {
+    flex: 1;
+    width: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: .85rem;
-    padding-block: 1.4rem 1rem;
+    justify-content: center;
+    gap: .7rem;
+    padding-block: .4rem 1.1rem;
     position: relative;
     z-index: 2;
   }
-  .deity { width: 5.2rem; height: 5.2rem; border-radius: 50%; object-fit: cover; border: 1px solid var(--gold); background: var(--card); }
-  .lead { max-width: 36rem; margin: 0; font-size: 1.05rem; color: var(--muted); }
-  .names { display: flex; flex-direction: column; align-items: center; line-height: 1.08; font-size: clamp(2.1rem, 8vw, 4.4rem); font-style: italic; margin-block: .4rem; color: var(--maroon); }
-  .names .weds { font-family: var(--body); font-style: normal; font-size: .7rem; letter-spacing: .34em; text-transform: uppercase; color: var(--gold-d); margin-block: .75rem; font-weight: 500; }
-  .date-line { font-size: .9rem; letter-spacing: .24em; text-transform: uppercase; font-weight: 500; }
-  .venue-line { color: var(--muted); font-size: .95rem; }
+  .deity {
+    width: 7.2rem;
+    height: 7.2rem;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 1.5px solid var(--gold);
+    background: var(--card);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 8px 22px rgba(95, 15, 29, .16);
+  }
+  .deity svg { width: 100%; height: 100%; display: block; }
+  @keyframes haloSpin {
+    to { transform: rotate(360deg); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .deity .halo {
+      transform-origin: 80px 68px;
+      animation: haloSpin 26s linear infinite;
+    }
+  }
+  .lead { max-width: 36rem; margin: 0; font-size: 1rem; color: var(--muted); }
+  .names { display: flex; flex-direction: column; align-items: center; line-height: 1.06; font-size: clamp(2rem, 7.6vw, 4.2rem); font-style: italic; margin-block: .25rem; color: var(--maroon); }
+  .names .weds { font-family: var(--body); font-style: normal; font-size: .68rem; letter-spacing: .34em; text-transform: uppercase; color: var(--gold-d); margin-block: .6rem; font-weight: 500; }
+  .date-line { font-size: .88rem; letter-spacing: .24em; text-transform: uppercase; font-weight: 500; }
+  .venue-line { color: var(--muted); font-size: .92rem; }
   .btn {
     display: inline-flex; align-items: center; justify-content: center;
     min-height: 44px; padding: 0 1.5rem; margin-top: .5rem;
@@ -106,38 +151,66 @@
     transition: background .2s, color .2s;
   }
   .btn:hover { background: var(--maroon); color: var(--card); }
-  .countdown { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 26rem; margin-top: .8rem; }
-  .count-cell { border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold); padding: .8rem .4rem; background: rgba(255,250,241,.78); }
-  .count-cell b { display: block; font-family: var(--display); font-weight: 400; font-size: clamp(1.8rem, 8vw, 2.8rem); line-height: 1; font-variant-numeric: tabular-nums; color: var(--maroon); }
-  .count-cell span { font-size: .66rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-d); font-weight: 500; }
 
-  /* Animated Bajantrilu band at bottom of 1st page */
+  /* Centered 3/4th-width countdown with compact numbers */
+  .countdown {
+    width: 75%;
+    max-width: 28rem;
+    margin-inline: auto;
+    margin-top: .7rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .count-cell {
+    border-top: 1px solid var(--gold);
+    border-bottom: 1px solid var(--gold);
+    padding: .55rem .25rem;
+    background: rgba(255,250,241,.82);
+  }
+  .count-cell b {
+    display: block;
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(1.25rem, 4.5vw, 1.85rem);
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+    color: var(--maroon);
+  }
+  .count-cell span {
+    font-size: .6rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--gold-d);
+    font-weight: 500;
+  }
+
+  /* Animated Bajantrilu band: smaller and clustered tightly together */
   .bajantrilu-strip {
     position: relative;
     z-index: 2;
     width: 100%;
-    padding-top: .8rem;
+    padding-top: .55rem;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: .4rem;
+    gap: .25rem;
     border-top: 1px solid rgba(201, 150, 47, .35);
-    background: linear-gradient(180deg, rgba(253,248,239,.2), rgba(140,29,47,.08));
+    background: linear-gradient(180deg, rgba(253,248,239,.25), rgba(140,29,47,.08));
   }
   .musicians {
-    display: flex;
+    display: inline-flex;
     align-items: flex-end;
     justify-content: center;
-    gap: clamp(8px, 2.5vw, 28px);
-    width: 100%;
-    max-width: 54rem;
-    padding: 0 10px;
+    gap: 2px;
+    padding: 0 6px;
   }
   .musician {
-    width: clamp(72px, 21vw, 122px);
+    width: clamp(50px, 13.5vw, 76px);
     height: auto;
     display: block;
     transform-origin: bottom center;
+    margin-inline: -2px;
   }
   .scroll-cue {
     font-size: .68rem;
@@ -145,28 +218,28 @@
     text-transform: uppercase;
     color: var(--maroon);
     text-decoration: none;
-    padding: .35rem 0 .85rem;
+    padding: .3rem 0 .75rem;
     opacity: .85;
   }
   @keyframes playSway {
     0%, 100% { transform: rotate(-2deg) translateY(0); }
-    50% { transform: rotate(2.5deg) translateY(-3px); }
+    50% { transform: rotate(2.5deg) translateY(-2px); }
   }
   @keyframes drumBeat {
     0%, 100% { transform: scale(1) translateY(0); }
-    25% { transform: scale(1.03, 0.97) translateY(2px); }
-    50% { transform: scale(1) translateY(-2px); }
+    25% { transform: scale(1.03, 0.97) translateY(1.5px); }
+    50% { transform: scale(1) translateY(-1.5px); }
     75% { transform: scale(1.02, 0.98) translateY(1px); }
   }
   @keyframes cymbalClap {
     0%, 100% { transform: rotate(0deg) translateY(0); }
-    35% { transform: rotate(-6deg) translateY(-4px); }
+    35% { transform: rotate(-6deg) translateY(-3px); }
     70% { transform: rotate(5deg) translateY(-1px); }
   }
   @keyframes noteFloat {
     0% { opacity: 0; transform: translate(0, 0) scale(.7); }
     30% { opacity: .9; }
-    100% { opacity: 0; transform: translate(10px, -24px) scale(1.1); }
+    100% { opacity: 0; transform: translate(8px, -18px) scale(1.05); }
   }
   @media (prefers-reduced-motion: no-preference) {
     .musician.nadaswaram { animation: playSway 2.4s ease-in-out infinite; }
@@ -200,14 +273,6 @@
     min-height: 58px;
     flex-wrap: wrap;
   }
-  .page-two-brand {
-    font-family: var(--display);
-    font-style: italic;
-    font-size: 1.05rem;
-    color: var(--maroon);
-    text-decoration: none;
-    white-space: nowrap;
-  }
   .nav {
     display: flex;
     gap: 1.2rem;
@@ -232,7 +297,6 @@
     color: var(--maroon-2);
   }
 
-  /* Offset anchor targets so the sticky 2nd-page header never covers section titles */
   section[id] { scroll-margin-top: 72px; }
 
   .couple { padding-block: 3.5rem 3rem; }
@@ -301,7 +365,7 @@
   .music[aria-pressed="false"] .on { display: none; }
   .music[aria-pressed="false"] .off { display: block; }
 
-  /* FULL-SCREEN DOOR COVER */
+  /* FULL-SCREEN DOOR COVER (measured swing + smooth fade) */
   html.locked, html.locked body { overflow: hidden; height: 100%; }
   #door {
     position: fixed;
@@ -315,17 +379,18 @@
     justify-content: center;
     align-items: stretch;
     background: var(--maroon-2);
+    transition: opacity .55s ease .38s;
   }
-  #door.open { pointer-events: none; opacity: 0; transition: opacity .75s ease 1.5s; }
+  #door.open { pointer-events: none; opacity: 0; }
   .scene {
     position: relative;
     width: 100%;
     height: 100%;
     max-width: 100%;
     transform-origin: 50% 50%;
-    transition: transform 1.2s cubic-bezier(.6, 0, .9, .4) .8s;
+    transition: transform .85s cubic-bezier(.35, .05, .25, 1) .15s;
   }
-  #door.open .scene { transform: scale(1.15); }
+  #door.open .scene { transform: scale(1.12); }
 
   .doorway {
     position: absolute;
@@ -375,15 +440,15 @@
   .leaf {
     position: absolute; top: 0; bottom: 0; width: 50%;
     backface-visibility: hidden;
-    transition: transform 1.4s cubic-bezier(.55, .05, .25, 1);
+    transition: transform .78s cubic-bezier(.45, .05, .25, 1);
     background:
       repeating-linear-gradient(90deg, rgba(0,0,0,.1) 0 2px, transparent 2px 10px),
       linear-gradient(180deg, #a62b3f, #6e1221);
   }
   .leaf.l { left: 0; transform-origin: left center; box-shadow: inset -18px 0 36px rgba(0,0,0,.42); border-right: 1px solid rgba(0,0,0,.55); }
   .leaf.r { right: 0; transform-origin: right center; box-shadow: inset 18px 0 36px rgba(0,0,0,.42); }
-  #door.open .leaf.l { transform: rotateY(105deg); }
-  #door.open .leaf.r { transform: rotateY(-105deg); }
+  #door.open .leaf.l { transform: rotateY(102deg); }
+  #door.open .leaf.r { transform: rotateY(-102deg); }
 
   .pnl {
     position: absolute; left: 12%; right: 12%;
@@ -426,7 +491,7 @@
     display: grid; gap: .55rem; justify-items: center;
     background: var(--card); border: 2px solid var(--gold); border-radius: 8px;
     box-shadow: 0 0 0 5px var(--card), 0 0 0 7px var(--gold), 0 18px 40px rgba(45,6,14,.55);
-    transition: opacity .55s, transform .55s;
+    transition: opacity .35s ease, transform .35s ease;
   }
   .door-names {
     font-family: var(--display); font-style: italic; color: var(--maroon);
@@ -439,13 +504,13 @@
   button.btn:disabled { cursor: default; }
   .plaque .btn { background: var(--maroon); color: var(--card); margin-top: .35rem; padding: 0 1.6rem; min-height: 46px; }
   .plaque .btn:hover { background: var(--maroon-2); color: var(--card); }
-  #door.open .plaque { opacity: 0; transform: translate(-50%, -50%) scale(.9); }
+  #door.open .plaque { opacity: 0; transform: translate(-50%, -50%) scale(.92); }
 
   .toran {
     position: absolute; left: 0; right: 0; z-index: 5; pointer-events: none;
     top: env(safe-area-inset-top, 0px); height: 38px;
     border-top: 3px solid var(--gold-hi);
-    transition: opacity .5s;
+    transition: opacity .35s ease;
     background:
       radial-gradient(circle at 50% 0, #fbdc94 0 12px, transparent 13px) 0 0 / 28px 28px repeat-x,
       radial-gradient(circle at 50% 0, #b4d9b0 0 8px, transparent 9px) 14px 11px / 28px 28px repeat-x;
@@ -489,7 +554,7 @@
     html { scroll-behavior: auto; }
     .btn { transition: none; }
     #door, .leaf, .plaque, .toran, .scene { transition: none; }
-    .musician, .note { animation: none; }
+    .musician, .note, .toran-canopy, .deity .halo { animation: none; }
   }
 </style>
 </head>
@@ -536,11 +601,126 @@
   <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
 </button>
 
-<!-- 1ST PAGE: Blessing, Names, Countdown, Wedding Crackers, Animated Bajantrilu -->
+<!-- 1ST PAGE: Full Mango-Leaf & Marigold Toranam Canopy, Blessing, Names, 3/4th Countdown, Crackers, Clustered Bajantrilu -->
 <header class="hero" id="top">
   <canvas id="crackers" aria-hidden="true"></canvas>
+
+  <!-- Rich, full-width Traditional Mango Leaf & Marigold Festoon Toranam -->
+  <div class="toran-canopy" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="88" preserveAspectRatio="none">
+      <defs>
+        <pattern id="toran-unit" width="160" height="88" patternUnits="userSpaceOnUse">
+          <rect x="0" y="0" width="160" height="5" fill="#c9962f"/>
+          <rect x="0" y="5" width="160" height="2" fill="#8c1d2f"/>
+          <path d="M14 6 C8 22, 10 38, 16 46 C22 38, 24 22, 18 6 Z" fill="#2e6f3e"/>
+          <path d="M16 7 L16 42" stroke="#85b874" stroke-width="1"/>
+          <path d="M40 6 C35 20, 37 33, 42 40 C47 33, 49 20, 44 6 Z" fill="#3b854b"/>
+          <path d="M66 6 C61 18, 63 29, 68 35 C73 29, 75 18, 70 6 Z" fill="#2e6f3e"/>
+          <path d="M94 6 C89 18, 91 29, 96 35 C101 29, 103 18, 98 6 Z" fill="#3b854b"/>
+          <path d="M120 6 C115 20, 117 33, 122 40 C127 33, 129 20, 124 6 Z" fill="#2e6f3e"/>
+          <path d="M146 6 C140 22, 142 38, 148 46 C154 38, 156 22, 150 6 Z" fill="#3b854b"/>
+          <path d="M148 7 L148 42" stroke="#85b874" stroke-width="1"/>
+          <path d="M0 8 Q 80 62 160 8" fill="none" stroke="#8c1d2f" stroke-width="2.5"/>
+          <path d="M0 14 Q 80 76 160 14" fill="none" stroke="#e68a00" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 13"/>
+          <path d="M0 14 Q 80 76 160 14" fill="none" stroke="#ffca45" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="1 13"/>
+          <line x1="0" y1="6" x2="0" y2="62" stroke="#c9962f" stroke-width="2"/>
+          <circle cx="0" cy="24" r="6" fill="#e68a00"/>
+          <circle cx="0" cy="36" r="5" fill="#8c1d2f"/>
+          <circle cx="0" cy="47" r="6" fill="#ffca45"/>
+          <polygon points="-7,62 7,62 0,48" fill="#c9962f"/>
+          <path d="M-5 62 L-7 76 M-2 62 L-2 78 M2 62 L2 78 M5 62 L7 76" stroke="#8c1d2f" stroke-width="1.6"/>
+          <line x1="160" y1="6" x2="160" y2="62" stroke="#c9962f" stroke-width="2"/>
+          <circle cx="160" cy="24" r="6" fill="#e68a00"/>
+          <circle cx="160" cy="36" r="5" fill="#8c1d2f"/>
+          <circle cx="160" cy="47" r="6" fill="#ffca45"/>
+          <polygon points="153,62 167,62 160,48" fill="#c9962f"/>
+          <path d="M155 62 L153 76 M158 62 L158 78 M162 62 L162 78 M165 62 L167 76" stroke="#8c1d2f" stroke-width="1.6"/>
+          <line x1="80" y1="44" x2="80" y2="70" stroke="#c9962f" stroke-width="2"/>
+          <circle cx="80" cy="46" r="7.5" fill="#8c1d2f" stroke="#f3d58a" stroke-width="1.5"/>
+          <circle cx="80" cy="59" r="5.5" fill="#ffca45"/>
+          <polygon points="73,72 87,72 80,60" fill="#8c1d2f"/>
+          <path d="M75 72 L74 84 M80 72 L80 86 M85 72 L86 84" stroke="#c9962f" stroke-width="1.6"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="88" fill="url(#toran-unit)"/>
+    </svg>
+  </div>
+
   <div class="wrap">
-    <img class="deity" data-ph="Deity" data-w="240" data-h="240" alt="Lord Ganesha">
+    <!-- Animated Lord Ganesha -->
+    <div class="deity" aria-label="Lord Ganesha">
+        <svg viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Rotating Aura Halo -->
+        <circle class="halo" cx="80" cy="68" r="54" stroke="#c9962f" stroke-width="1.8" stroke-dasharray="4 5"/>
+        <circle cx="80" cy="68" r="46" fill="#fdf3e0" stroke="#c9962f" stroke-width="1.2" opacity="0.7"/>
+
+        <!-- Lotus Pedestal (Asana) -->
+        <ellipse cx="80" cy="136" rx="46" ry="8" fill="#8c1d2f" stroke="#c9962f" stroke-width="1.5"/>
+        <path d="M40 134 C44 124, 54 124, 58 134 Z" fill="#c9962f" stroke="#8c1d2f" stroke-width="1"/>
+        <path d="M56 134 C62 120, 74 120, 80 134 Z" fill="#e6a93a" stroke="#8c1d2f" stroke-width="1"/>
+        <path d="M80 134 C86 120, 98 120, 104 134 Z" fill="#e6a93a" stroke="#8c1d2f" stroke-width="1"/>
+        <path d="M102 134 C106 124, 116 124, 120 134 Z" fill="#c9962f" stroke="#8c1d2f" stroke-width="1"/>
+
+        <!-- Upper Back Arms (holding Paasha & Ankusha subtly) -->
+        <path d="M60 88 C42 84, 34 74, 32 62" stroke="#8c1d2f" stroke-width="7" stroke-linecap="round"/>
+        <path d="M60 88 C42 84, 34 74, 32 62" stroke="#c9962f" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="32" cy="60" r="4.5" fill="#c9962f" stroke="#5f0f1d" stroke-width="1.2"/>
+
+        <path d="M100 88 C118 84, 126 74, 128 62" stroke="#8c1d2f" stroke-width="7" stroke-linecap="round"/>
+        <path d="M100 88 C118 84, 126 74, 128 62" stroke="#c9962f" stroke-width="3" stroke-linecap="round"/>
+        <path d="M128 62 L128 48 L123 53" stroke="#c9962f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Dhoti & Crossed Seated Legs -->
+        <path d="M46 124 C46 106, 62 104, 80 104 C98 104, 114 106, 114 124 C114 130, 98 132, 80 132 C62 132, 46 130, 46 124 Z" fill="#c9962f" stroke="#5f0f1d" stroke-width="1.6"/>
+        <!-- Dhoti drape lines & red border -->
+        <path d="M52 122 C66 116, 94 116, 108 122" stroke="#8c1d2f" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M76 112 L80 132 L84 112" stroke="#fffaf1" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+
+        <!-- Sacred Torso & Belly -->
+        <ellipse cx="80" cy="98" rx="22" ry="20" fill="#a62b3f" stroke="#c9962f" stroke-width="1.8"/>
+        <!-- Gold Sacred Thread (Janeu) -->
+        <path d="M66 80 Q 82 96 96 112" stroke="#f3d58a" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+        <!-- Garland / Mala -->
+        <path d="M67 80 Q 80 102 93 80" stroke="#c9962f" stroke-width="3" stroke-dasharray="2 2.5" fill="none"/>
+
+        <!-- Lower Front Left Arm (resting with Modak) -->
+        <path d="M60 92 C48 98, 48 112, 62 114" stroke="#8c1d2f" stroke-width="7.5" stroke-linecap="round"/>
+        <circle cx="63" cy="113" r="4.5" fill="#c9962f"/>
+        <!-- Modak -->
+        <path d="M59 110 C59 104, 67 104, 67 110 C67 112, 59 112, 59 110 Z" fill="#fffaf1" stroke="#c9962f" stroke-width="1.2"/>
+ 
+        <!-- Lower Front Right Arm (Abhaya Blessing Mudra) -->
+        <path d="M100 92 C112 98, 114 110, 103 108" stroke="#8c1d2f" stroke-width="7.5" stroke-linecap="round"/>
+        <ellipse cx="102" cy="105" rx="4.5" ry="6" fill="#c9962f" stroke="#5f0f1d" stroke-width="1"/>
+        <circle cx="102" cy="105" r="1.4" fill="#8c1d2f"/>
+
+        <!-- Ears -->
+        <ellipse cx="56" cy="58" rx="11" ry="15" transform="rotate(-12 56 58)" fill="#8c1d2f" stroke="#c9962f" stroke-width="1.8"/>
+        <ellipse cx="104" cy="58" rx="11" ry="15" transform="rotate(12 104 58)" fill="#8c1d2f" stroke="#c9962f" stroke-width="1.8"/>
+
+        <!-- Head -->
+        <circle cx="80" cy="58" r="18" fill="#a62b3f" stroke="#c9962f" stroke-width="2"/>
+
+        <!-- Ornate Crown (Mukut) -->
+        <path d="M64 44 L80 18 L96 44 Z" fill="#c9962f" stroke="#5f0f1d" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M68 42 L80 26 L92 42" stroke="#f3d58a" stroke-width="1.5" fill="none"/>
+        <circle cx="80" cy="36" r="2.8" fill="#8c1d2f"/>
+        <rect x="63" y="42" width="34" height="5" rx="2.5" fill="#f3d58a" stroke="#5f0f1d" stroke-width="1.2"/>
+
+        <!-- Eyes & Tilak -->
+        <path d="M80 49 L80 55" stroke="#f3d58a" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="80" cy="50" r="1.8" fill="#c9962f"/>
+        <circle cx="72" cy="56" r="2.2" fill="#fffaf1"/>
+        <circle cx="88" cy="56" r="2.2" fill="#fffaf1"/>
+        <circle cx="72" cy="56" r="1" fill="#3a1118"/>
+        <circle cx="88" cy="56" r="1" fill="#3a1118"/>
+
+        <!-- Curved Trunk -->
+        <path d="M80 57 C80 74, 70 84, 83 89 C89 91, 93 86, 91 81" stroke="#c9962f" stroke-width="7.5" stroke-linecap="round" fill="none"/>
+        <path d="M80 57 C80 74, 70 84, 83 89 C89 91, 93 86, 91 81" stroke="#a62b3f" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+        </svg>
+    </div>
+
     <div class="telugu">శ్రీరస్తు · శుభమస్తు · అవిఘ్నమస్తు</div>
     <div class="eyebrow">With the blessings of the elders</div>
     <p class="lead">The Peram and Talluri families invite you to the wedding of</p>
@@ -548,7 +728,7 @@
       <span>Dr. Peram Raghavendra</span><span class="weds">weds</span><span>Dr. Mrudula Talluri</span>
     </h1>
     <div class="date-line">Wednesday · 24 February 2027 · 12:05 PM</div>
-    <div class="venue-line">Sri Venkateswara Kalyana Mandapam, Hyderabad</div>
+    <div class="venue-line">Sri Laxmi Rama Nilaya, Gangavathi, Karnataka 583268</div>
     <div class="countdown" id="countdown" data-date="2027-02-24T12:05:00+05:30" aria-label="Time until the wedding">
       <div class="count-cell"><b id="cd-d">–</b><span>Days</span></div>
       <div class="count-cell"><b id="cd-h">–</b><span>Hours</span></div>
@@ -556,10 +736,9 @@
     </div>
   </div>
 
-  <!-- Animated Bajantrilu Musicians (4 musicians: 2 Nadaswaram, 1 Thavil, 1 Cymbals/Taalam) -->
+  <!-- Animated Bajantrilu Musicians (smaller & tightly clustered) -->
   <div class="bajantrilu-strip" aria-hidden="true">
     <div class="musicians">
-      <!-- 1. Nadaswaram Player -->
       <svg class="musician nadaswaram" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
         <g class="note" fill="#c9962f"><text x="86" y="34" font-size="14">♪</text></g>
         <g class="note n2" fill="#8c1d2f"><text x="98" y="46" font-size="12">♫</text></g>
@@ -575,7 +754,6 @@
         <path d="M52 58 L70 50" stroke="#5f0f1d" stroke-width="4" stroke-linecap="round"/>
       </svg>
 
-      <!-- 2. Thavil Drummer -->
       <svg class="musician thavil" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
         <g class="note" fill="#c9962f"><text x="20" y="34" font-size="13">♪</text></g>
         <ellipse cx="60" cy="24" rx="15" ry="9" fill="#8c1d2f"/>
@@ -593,7 +771,6 @@
         <line x1="84" y1="67" x2="94" y2="57" stroke="#c9962f" stroke-width="2.5" stroke-linecap="round"/>
       </svg>
 
-      <!-- 3. Cymbals / Taalam Player (new musician) -->
       <svg class="musician cymbals" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
         <g class="note n2" fill="#c9962f"><text x="54" y="24" font-size="13">♫</text></g>
         <ellipse cx="60" cy="26" rx="14" ry="8" fill="#c9962f"/>
@@ -601,14 +778,12 @@
         <path d="M42 88 C42 56, 50 47, 60 47 C70 47, 78 56, 78 88 Z" fill="#fdf8ef" stroke="#8c1d2f" stroke-width="2"/>
         <rect x="42" y="86" width="36" height="24" rx="3" fill="#fffaf1" stroke="#c9962f" stroke-width="2"/>
         <line x1="42" y1="104" x2="78" y2="104" stroke="#8c1d2f" stroke-width="3"/>
-        <!-- Arms & Brass Cymbals -->
         <path d="M45 58 L38 72 L52 74" stroke="#5f0f1d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="M75 58 L82 72 L68 74" stroke="#5f0f1d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
         <ellipse cx="53" cy="73" rx="10" ry="4.5" transform="rotate(-18 53 73)" fill="#f3d58a" stroke="#96651a" stroke-width="1.8"/>
         <ellipse cx="67" cy="73" rx="10" ry="4.5" transform="rotate(18 67 73)" fill="#f3d58a" stroke="#96651a" stroke-width="1.8"/>
       </svg>
 
-      <!-- 4. Nadaswaram Player (mirrored) -->
       <svg class="musician nadaswaram-2" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" style="transform: scaleX(-1);">
         <g class="note" fill="#c9962f"><text x="86" y="34" font-size="14">♪</text></g>
         <ellipse cx="48" cy="24" rx="15" ry="9" fill="#8c1d2f"/>
@@ -649,12 +824,12 @@
         <div class="person">
           <div class="role">The groom</div>
           <h3>Dr. Peram Raghavendra</h3>
-          <p>Son of<strong>Sri [Father's name] Peram &amp; Smt. [Mother's name] Peram</strong></p>
+          <p>Son of<strong>Sri Peram Hanumantappa (Late) &amp; Smt. Peram Sridevi</strong></p>
         </div>
         <div class="person">
           <div class="role">The bride</div>
           <h3>Dr. Mrudula Talluri</h3>
-          <p>Daughter of<strong>Sri [Father's name] Talluri &amp; Smt. [Mother's name] Talluri</strong></p>
+          <p>Daughter of<strong>Sri Gopala Krishna Talluri &amp; Smt. Padma Talluri</strong></p>
         </div>
       </div>
       <p class="solicit">We solicit your gracious presence with family and friends on the auspicious occasion of their marriage.</p>
@@ -675,8 +850,8 @@
           <div class="telugu">శుభ వివాహం</div>
           <h3>Wedding</h3>
           <div class="time">12:05 PM · Sumuhurtham</div>
-          <address>Sri Venkateswara Kalyana Mandapam, Jubilee Hills, Hyderabad</address>
-          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Sri+Venkateswara+Kalyana+Mandapam+Hyderabad" target="_blank" rel="noopener">Directions</a>
+          <address>Sri Laxmi Rama Nilaya, Gangavathi, Karnataka 583268</address>
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Sri+Laxmi+Rama+Nilaya+Gangavathi+Karnataka+583268" target="_blank" rel="noopener">Directions</a>
         </article>
         <article class="event">
           <div class="day">Thursday</div>
@@ -702,9 +877,9 @@
         <div class="venue">
           <div class="photo"><img data-ph="Wedding venue photo" data-w="800" data-h="500" alt="Wedding venue"></div>
           <div class="tag">Wedding</div>
-          <h3>Sri Venkateswara Kalyana Mandapam</h3>
-          <address>Road No. 36, Jubilee Hills,<br>Hyderabad, Telangana 500033</address>
-          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Sri+Venkateswara+Kalyana+Mandapam+Hyderabad" target="_blank" rel="noopener">Open in Maps</a>
+          <h3>Sri Laxmi Rama Nilaya</h3>
+          <address>Gangavathi, Karnataka 583268</address>
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Sri+Laxmi+Rama+Nilaya+Gangavathi+Karnataka+583268" target="_blank" rel="noopener">Open in Maps</a>
         </div>
         <div class="venue">
           <div class="photo"><img data-ph="Reception venue photo" data-w="800" data-h="500" alt="Reception venue"></div>
@@ -740,7 +915,7 @@
     });
   })();
 
-  // Festive Wedding Crackers animation on 1st page (multi-burst + trailing sparks)
+  // Festive Wedding Crackers animation on 1st page
   (function () {
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce) return;
@@ -776,11 +951,10 @@
       }
     }
 
-    // Initial celebratory bursts on load
     setTimeout(function () {
       burst(canvas.width * 0.2, canvas.height * 0.22, 34);
       burst(canvas.width * 0.8, canvas.height * 0.24, 34);
-    }, 350);
+    }, 250);
 
     var lastBurst = 0;
     function loop(ts) {
@@ -849,104 +1023,41 @@
     });
   })();
 
-  // Music
-  var MUSIC_URL = '';
+  // Music: "Anbil Avan" audio file placed beside index.html (no synth fallback)
+  var MUSIC_URL = 'anbil-avan.mp3';
   var Music = (function () {
-    var on = false, started = false, audio = null, ctx = null, master = null, wet = null, timer = null;
-    var next = 0, step = 4, count = 0;
-    var BASE = 261.63;
-    var SCALE = [-12, -10, -8, -5, -3, 0, 2, 4, 7, 9, 12, 14, 16, 19];
-    var SA = [0, 5, 10];
+    var on = false, audio = null;
 
-    function impulse(c) {
-      var len = c.sampleRate * 2.4, buf = c.createBuffer(2, len, c.sampleRate);
-      for (var ch = 0; ch < 2; ch++) {
-        var d = buf.getChannelData(ch);
-        for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6);
+    function ensureAudio() {
+      if (!audio) {
+        audio = new Audio(MUSIC_URL);
+        audio.loop = true;
+        audio.preload = 'auto';
       }
-      return buf;
-    }
-    function pluck(freq, t, dur) {
-      var g = ctx.createGain();
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(0.2, t + 0.012);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + dur * 1.9);
-      var o1 = ctx.createOscillator(); o1.type = 'triangle'; o1.frequency.value = freq;
-      var o2 = ctx.createOscillator(); o2.type = 'sine'; o2.frequency.value = freq * 2.01;
-      var g2 = ctx.createGain(); g2.gain.value = 0.35;
-      o1.connect(g); o2.connect(g2); g2.connect(g);
-      g.connect(master); g.connect(wet);
-      o1.start(t); o2.start(t); o1.stop(t + dur * 2); o2.stop(t + dur * 2);
-    }
-    function schedule() {
-      while (next < ctx.currentTime + 0.9) {
-        var beat = 0.6;
-        var roll = Math.random();
-        var move = roll < 0.3 ? 0 : roll < 0.65 ? 1 : roll < 0.9 ? -1 : (Math.random() < .5 ? 2 : -2);
-        step = Math.max(2, Math.min(SCALE.length - 1, step + move));
-        count++;
-        if (count % 9 === 0) {
-          var best = SA[0];
-          SA.forEach(function (p) { if (Math.abs(p - step) < Math.abs(best - step)) best = p; });
-          step = best;
-        }
-        var len = Math.random() < 0.65 ? beat : beat * 2;
-        if (Math.random() > 0.12) pluck(BASE * Math.pow(2, SCALE[step] / 12), next, len);
-        next += len;
-      }
-    }
-    function drone() {
-      var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 520;
-      var g = ctx.createGain(); g.gain.value = 0.06;
-      [[65.41, 'sine', 1], [130.81, 'triangle', 0.7], [196, 'triangle', 0.45]].forEach(function (p) {
-        var o = ctx.createOscillator(); o.type = p[1]; o.frequency.value = p[0];
-        var og = ctx.createGain(); og.gain.value = p[2];
-        o.connect(og); og.connect(lp); o.start();
-      });
-      lp.connect(g); g.connect(master);
-    }
-    function init() {
-      var AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return false;
-      ctx = new AC();
-      master = ctx.createGain(); master.gain.value = 0.0001; master.connect(ctx.destination);
-      var conv = ctx.createConvolver(); conv.buffer = impulse(ctx);
-      wet = ctx.createGain(); wet.gain.value = 0.5; wet.connect(conv); conv.connect(master);
-      drone();
-      next = ctx.currentTime + 0.3;
-      timer = setInterval(schedule, 250);
-      return true;
-    }
-    function fade(to) {
-      if (!master) return;
-      master.gain.cancelScheduledValues(ctx.currentTime);
-      master.gain.setTargetAtTime(to, ctx.currentTime, 0.6);
     }
     function play() {
       on = true;
-      if (MUSIC_URL) {
-        if (!audio) { audio = new Audio(MUSIC_URL); audio.loop = true; }
-        var p = audio.play(); if (p && p.catch) p.catch(function () {});
-      } else {
-        if (!started) { started = true; if (!init()) return; }
-        if (ctx.state === 'suspended') ctx.resume();
-        fade(0.55);
-      }
+      ensureAudio();
+      var p = audio.play();
+      if (p && p.catch) p.catch(function () {});
     }
     function pause() {
       on = false;
       if (audio) audio.pause();
-      if (ctx) { fade(0.0001); setTimeout(function () { if (!on && ctx.state === 'running') ctx.suspend(); }, 1500); }
     }
     document.addEventListener('visibilitychange', function () {
-      if (!on) return;
-      if (document.hidden) { if (audio) audio.pause(); if (ctx) ctx.suspend(); }
-      else { if (audio) { var p = audio.play(); if (p && p.catch) p.catch(function () {}); } if (ctx) ctx.resume(); }
+      if (!on || !audio) return;
+      if (document.hidden) {
+        audio.pause();
+      } else {
+        var p = audio.play();
+        if (p && p.catch) p.catch(function () {});
+      }
     });
     return { play: play, pause: pause, isOn: function () { return on; } };
   })();
 
-  // Door cover
+  // Door cover: measured swing (~950ms total)
   (function () {
     var door = document.getElementById('door');
     var btn = document.getElementById('door-open');
@@ -965,7 +1076,7 @@
         door.hidden = true;
         root.classList.remove('locked');
         window.scrollTo(0, 0);
-      }, reduce ? 50 : 2250);
+      }, reduce ? 0 : 950);
     });
     mbtn.addEventListener('click', function () {
       if (Music.isOn()) { Music.pause(); mbtn.setAttribute('aria-pressed', 'false'); mbtn.setAttribute('aria-label', 'Play music'); }
