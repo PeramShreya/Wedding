@@ -1,40 +1,40 @@
 <title>Raghavendra and Mrudula wedding invitation</title>
-<meta name="claude:search" content="A digital wedding invitation that opens on an arched carved wooden double door in a stone frame, with a toran, brass studs, lamps and the couple's names on a nameplate. Tapping Open invitation swings the doors apart and zooms through to one page with the blessing, names, live countdown, the couple and parents, two celebration cards with directions, and venues. Dark green and gold, Telugu blessing line, photo slots to replace.">
+<meta name="claude:search" content="A light, bright digital wedding invitation in cream, kumkum red and gold. It opens on an arched red double door with brass studs, a toran and the couple's names on a nameplate. Tapping Open invitation swings the doors apart, starts soft temple-style music, and shows one page with the blessing, names, live countdown, the couple and parents, two celebration cards with directions, and venues. Built for phones, photo slots to replace, music on/off button.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400;1,6..96,500&family=Jost:wght@300;400;500&family=Noto+Serif+Telugu:wght@400;600&display=swap">
 <style>
-  /* Layout: arched wooden double door in a stone frame, three quarters of the screen tall, as the cover; then one continuous page: hero with blessing, names and countdown, couple, celebrations, venues. */
+  /* Layout: a tall arched double door in a gold frame centres on a cream cover, sized from the screen so it fits any phone; then one continuous light page: hero with blessing, names and countdown, couple, celebrations, venues. Cream, kumkum red, gold. */
   :root {
-    --ink: #0d2624;
-    --ink-2: #143633;
-    --gold: #e2a93b;
-    --gold-soft: #f0cf8a;
-    --lotus: #f4ece4;
-    --muted: #a9bdb8;
-    --line: rgba(226, 169, 59, .3);
-    --wood: #34200f;
-    --wood-2: #53321a;
-    --brass: #c9962f;
-    --brass-hi: #f3d58a;
+    --bg: #fcf5e9;
+    --bg-2: #f5e6cc;
+    --card: #fffaf1;
+    --ink: #3a1118;
+    --maroon: #8c1d2f;
+    --maroon-2: #5f0f1d;
+    --gold: #c9962f;
+    --gold-d: #96651a;
+    --gold-hi: #f3d58a;
+    --muted: #7b5a52;
+    --line: rgba(140, 29, 47, .24);
     --display: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
     --body: 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
     --telugu: 'Noto Serif Telugu', 'Nirmala UI', serif;
-    color-scheme: dark;
+    color-scheme: light;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
-    background: var(--ink);
-    color: var(--lotus);
+    background: var(--bg);
+    color: var(--ink);
     font-family: var(--body);
     font-size: 16px;
     line-height: 1.6;
-    font-weight: 300;
+    font-weight: 400;
   }
   a { color: inherit; }
-  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--maroon); outline-offset: 3px; }
   .wrap {
     max-width: 62rem;
     margin-inline: auto;
@@ -43,110 +43,127 @@
   }
   .eyebrow {
     font-size: .75rem;
-    letter-spacing: .28em;
+    letter-spacing: .26em;
     text-transform: uppercase;
-    color: var(--gold);
+    color: var(--gold-d);
     font-weight: 500;
   }
-  .telugu { font-family: var(--telugu); color: var(--gold-soft); letter-spacing: .04em; }
+  .telugu { font-family: var(--telugu); color: var(--maroon); letter-spacing: .03em; }
   h1, h2, h3 { font-family: var(--display); font-weight: 400; text-wrap: balance; margin: 0; }
-  h2 { font-size: clamp(2rem, 6vw, 3.2rem); font-style: italic; line-height: 1.15; }
+  h2 { font-size: clamp(2rem, 6vw, 3.2rem); font-style: italic; line-height: 1.15; color: var(--maroon); }
   h3 { font-size: 1.5rem; line-height: 1.2; }
 
   /* Hero: blessing, names, date, countdown */
   .hero { position: relative; overflow: hidden; text-align: center; isolation: isolate; }
-  .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .38; z-index: -2; }
+  .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .5; z-index: -2; }
   .hero::after {
     content: ""; position: absolute; inset: 0; z-index: -1;
-    background: linear-gradient(180deg, rgba(13,38,36,.55) 0%, rgba(13,38,36,.2) 40%, var(--ink) 100%);
+    background: linear-gradient(180deg, rgba(252,245,233,.78) 0%, rgba(252,245,233,.55) 45%, var(--bg) 100%);
   }
-  .hero .wrap { display: flex; flex-direction: column; align-items: center; gap: 1rem; padding-block: 1.5rem 4.5rem; }
-  .nav { display: flex; gap: 1.6rem; flex-wrap: wrap; justify-content: center; padding-block: .5rem 2rem; }
-  .nav a { text-decoration: none; font-size: .75rem; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-soft); padding: .35rem 0; border-bottom: 1px solid transparent; }
-  .nav a:hover { border-bottom-color: var(--gold); }
-  .deity { width: 5.5rem; height: 5.5rem; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); background: var(--ink-2); }
+  .hero .wrap { display: flex; flex-direction: column; align-items: center; gap: 1rem; padding-block: 1.5rem 4rem; }
+  .nav { display: flex; gap: 1.4rem; flex-wrap: wrap; justify-content: center; padding-block: .5rem 1.6rem; }
+  .nav a { text-decoration: none; font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--maroon); padding: .5rem 0; border-bottom: 1px solid transparent; font-weight: 500; }
+  .nav a:hover { border-bottom-color: var(--maroon); }
+  .deity { width: 5.5rem; height: 5.5rem; border-radius: 50%; object-fit: cover; border: 1px solid var(--gold); background: var(--card); }
   .lead { max-width: 36rem; margin: 0; font-size: 1.1rem; color: var(--muted); }
-  .names { display: flex; flex-direction: column; align-items: center; line-height: 1.05; font-size: clamp(2.3rem, 8.5vw, 4.6rem); font-style: italic; margin-block: .6rem; }
-  .names .weds { font-family: var(--body); font-style: normal; font-size: .7rem; letter-spacing: .34em; text-transform: uppercase; color: var(--gold); margin-block: .9rem; }
-  .date-line { font-size: .95rem; letter-spacing: .3em; text-transform: uppercase; }
+  .names { display: flex; flex-direction: column; align-items: center; line-height: 1.08; font-size: clamp(2.1rem, 8vw, 4.6rem); font-style: italic; margin-block: .6rem; color: var(--maroon); }
+  .names .weds { font-family: var(--body); font-style: normal; font-size: .7rem; letter-spacing: .34em; text-transform: uppercase; color: var(--gold-d); margin-block: .9rem; font-weight: 500; }
+  .date-line { font-size: .9rem; letter-spacing: .26em; text-transform: uppercase; font-weight: 500; }
   .venue-line { color: var(--muted); }
   .btn {
     display: inline-flex; align-items: center; justify-content: center;
-    min-height: 44px; padding: 0 1.6rem; margin-top: .6rem;
-    border: 1px solid var(--gold); color: var(--gold-soft);
-    text-decoration: none; font-size: .78rem; letter-spacing: .22em; text-transform: uppercase;
+    min-height: 46px; padding: 0 1.6rem; margin-top: .6rem;
+    border: 1px solid var(--maroon); color: var(--maroon);
+    text-decoration: none; font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 500;
     transition: background .2s, color .2s;
   }
-  .btn:hover { background: var(--gold); color: var(--ink); }
-  .countdown { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 28rem; margin-top: 1.6rem; }
-  .count-cell { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem .5rem; }
-  .count-cell b { display: block; font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 9vw, 3rem); line-height: 1; font-variant-numeric: tabular-nums; }
-  .count-cell span { font-size: .68rem; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); }
+  .btn:hover { background: var(--maroon); color: var(--card); }
+  .countdown { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 28rem; margin-top: 1.4rem; }
+  .count-cell { border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold); padding: 1rem .5rem; background: rgba(255,250,241,.7); }
+  .count-cell b { display: block; font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 9vw, 3rem); line-height: 1; font-variant-numeric: tabular-nums; color: var(--maroon); }
+  .count-cell span { font-size: .68rem; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-d); font-weight: 500; }
 
   /* Couple */
-  .couple { background: var(--ink-2); padding-block: 5rem; }
-  .section-head { text-align: center; display: grid; gap: .6rem; margin-bottom: 3rem; }
+  .couple { background: var(--bg-2); padding-block: 5rem; }
+  .section-head { text-align: center; display: grid; gap: .6rem; margin-bottom: 2.6rem; }
   .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 2.5rem; }
-  .person { display: grid; gap: 1.2rem; justify-items: center; text-align: center; min-width: 0; }
-  .arch { width: 100%; max-width: 20rem; aspect-ratio: 3 / 4; border-radius: 999px 999px 0 0; overflow: hidden; border: 1px solid var(--line); padding: 8px; }
+  .person { display: grid; gap: 1.1rem; justify-items: center; text-align: center; min-width: 0; }
+  .arch { width: 100%; max-width: 20rem; aspect-ratio: 3 / 4; border-radius: 999px 999px 0 0; overflow: hidden; border: 1px solid var(--gold); padding: 8px; background: var(--card); }
   .arch img { width: 100%; height: 100%; object-fit: cover; border-radius: 999px 999px 0 0; display: block; }
-  .person .role { font-size: .72rem; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); }
+  .person .role { font-size: .72rem; letter-spacing: .24em; text-transform: uppercase; color: var(--gold-d); font-weight: 500; }
+  .person h3 { color: var(--maroon); }
   .person p { margin: 0; color: var(--muted); }
-  .person p strong { display: block; color: var(--lotus); font-weight: 400; margin-top: .15rem; }
-  .solicit { max-width: 34rem; margin: 3.5rem auto 0; text-align: center; color: var(--muted); font-size: 1.05rem; }
+  .person p strong { display: block; color: var(--ink); font-weight: 500; margin-top: .15rem; }
+  .solicit { max-width: 34rem; margin: 3rem auto 0; text-align: center; color: var(--muted); font-size: 1.05rem; }
 
   /* Celebrations */
   .events { padding-block: 5rem; }
   .event-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-  .event { border: 1px solid var(--line); padding: 2rem 1.6rem; display: grid; gap: .5rem; justify-items: center; text-align: center; min-width: 0; }
-  .event .day { font-size: .75rem; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); }
-  .event .num { font-family: var(--display); font-size: 5rem; line-height: 1; font-style: italic; }
-  .event .month { font-size: .8rem; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
-  .event h3 { margin-top: 1rem; }
-  .event .time { font-size: 1.15rem; font-variant-numeric: tabular-nums; color: var(--gold-soft); }
+  .event { border: 1px solid var(--gold); background: var(--card); padding: 2rem 1.4rem; display: grid; gap: .5rem; justify-items: center; text-align: center; min-width: 0; }
+  .event .day { font-size: .75rem; letter-spacing: .24em; text-transform: uppercase; color: var(--gold-d); font-weight: 500; }
+  .event .num { font-family: var(--display); font-size: 5rem; line-height: 1; font-style: italic; color: var(--maroon); }
+  .event .month { font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+  .event h3 { margin-top: 1rem; color: var(--ink); }
+  .event .time { font-size: 1.15rem; font-variant-numeric: tabular-nums; color: var(--maroon); font-weight: 500; }
   .event address { font-style: normal; color: var(--muted); max-width: 18rem; }
 
   /* Venues */
-  .venues { background: var(--ink-2); padding-block: 5rem; }
+  .venues { background: var(--bg-2); padding-block: 5rem; }
   .venue-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 2.5rem; }
   .venue { display: grid; gap: .8rem; align-content: start; min-width: 0; }
-  .venue .tag { font-size: .72rem; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); }
-  .venue .photo { aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--line); }
+  .venue .tag { font-size: .72rem; letter-spacing: .24em; text-transform: uppercase; color: var(--gold-d); font-weight: 500; }
+  .venue .photo { aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--gold); background: var(--card); }
   .venue .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .venue address { font-style: normal; color: var(--muted); }
   .venue .btn { justify-self: start; }
 
   /* Footer */
-  footer { padding-block: 5rem 4rem; text-align: center; }
+  footer { padding-block: 4.5rem 6rem; text-align: center; }
   footer .wrap { display: grid; gap: .8rem; justify-items: center; }
-  footer .families { font-family: var(--display); font-style: italic; font-size: clamp(1.8rem, 6vw, 2.8rem); line-height: 1.2; }
-  footer .families em { color: var(--gold); }
+  footer .families { font-family: var(--display); font-style: italic; font-size: clamp(1.8rem, 6vw, 2.8rem); line-height: 1.2; color: var(--maroon); }
+  footer .families em { color: var(--gold-d); }
 
-  /* Door cover: arched double door in a carved stone frame. Opens on click, then the view zooms through the doorway. */
+  /* Music button, shown after the doors open */
+  .music {
+    position: fixed; z-index: 60;
+    right: max(16px, env(safe-area-inset-right, 0px));
+    bottom: max(16px, env(safe-area-inset-bottom, 0px));
+    width: 48px; height: 48px; border-radius: 50%;
+    display: grid; place-items: center; cursor: pointer;
+    background: var(--maroon); color: var(--card);
+    border: 1px solid var(--gold); box-shadow: 0 6px 18px rgba(60,10,20,.35);
+  }
+  .music:hover { background: var(--maroon-2); }
+  .music svg { width: 22px; height: 22px; }
+  .music .off { display: none; }
+  .music[aria-pressed="false"] .on { display: none; }
+  .music[aria-pressed="false"] .off { display: block; }
+
+  /* Door cover: tall arched double door, sized from the screen. Opens on click, then the view zooms through the doorway. */
   html.locked, html.locked body { overflow: hidden; height: 100%; }
   #door {
-    --w: min(94vw, 40rem);
+    --w: min(92vw, 30rem, calc((100vh - 6.5rem) * .62));
+    --w: min(92vw, 30rem, calc((100dvh - 6.5rem) * .62));
     --r: calc(var(--w) / 2 - 12px);
     position: fixed; inset: 0; z-index: 100; overflow: hidden;
     display: flex; justify-content: center; align-items: center;
-    background:
-      repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 1px, transparent 1px 44px),
-      radial-gradient(ellipse at 50% 40%, #1c4c46 0%, var(--ink) 72%);
+    padding: calc(env(safe-area-inset-top, 0px) + 3.6rem) 0 calc(env(safe-area-inset-bottom, 0px) + 2.6rem);
+    background: radial-gradient(ellipse at 50% 36%, #fffaf0 0%, #f6e6c6 68%, #ecd2a0 100%);
   }
   #door.open { pointer-events: none; opacity: 0; transition: opacity .8s ease 1.8s; }
   .scene {
-    position: relative; flex: 0 0 var(--w); width: var(--w); height: 75%;
+    position: relative; flex: 0 0 var(--w); width: var(--w); height: 100%; max-height: 54rem;
     transform-origin: 50% 62%;
     transition: transform 1.4s cubic-bezier(.6, 0, .9, .4) .9s;
   }
   #door.open .scene { transform: scale(7); }
 
-  /* Stone frame with arched top */
+  /* Gold frame with arched top */
   .doorway {
     position: absolute; inset: 0; padding: 12px 12px 0;
     border-radius: 999px 999px 0 0;
-    background: linear-gradient(180deg, #e4bf6a, #9b6f24 60%, #6e4b14);
-    box-shadow: 0 0 0 4px var(--wood), 0 0 0 5px var(--brass), 0 24px 60px rgba(0,0,0,.65);
+    background: linear-gradient(180deg, #f6dc98, #c9962f 55%, #8d6218);
+    box-shadow: 0 0 0 3px var(--maroon-2), 0 0 0 4px var(--gold-hi), 0 22px 44px rgba(95,15,29,.35);
   }
   .opening { position: relative; height: 100%; border-radius: 999px 999px 0 0; overflow: hidden; }
 
@@ -154,121 +171,124 @@
   .fanlight {
     position: absolute; top: 0; left: 0; right: 0; height: var(--r);
     background:
-      repeating-conic-gradient(from 270deg at 50% 100%, rgba(226,169,59,.28) 0 6deg, transparent 6deg 12deg),
-      radial-gradient(circle at 50% 100%, #1f5a52, var(--ink-2) 75%);
+      repeating-conic-gradient(from 270deg at 50% 100%, rgba(201,150,47,.38) 0 6deg, transparent 6deg 12deg),
+      radial-gradient(circle at 50% 100%, #fff8e6, #f0d8a2 82%);
   }
-  .fan-text { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 .5rem 1.1rem; display: grid; gap: .25rem; justify-items: center; text-align: center; }
-  .fan-text .eyebrow { font-size: .72rem; letter-spacing: .24em; }
-  .fan-text .telugu { font-size: .9rem; }
+  .fan-text { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 .5rem 1rem; display: grid; gap: .2rem; justify-items: center; text-align: center; }
+  .fan-text .eyebrow { font-size: .68rem; letter-spacing: .22em; color: var(--maroon); }
+  .fan-text .telugu { font-size: .85rem; color: var(--maroon-2); font-weight: 600; }
 
-  /* The doors themselves, with golden light behind them */
+  /* The doors, with golden light behind them */
   .leaves {
     position: absolute; top: var(--r); left: 0; right: 0; bottom: 0; perspective: 1500px;
-    background: radial-gradient(ellipse at 50% 65%, #fff1c0 0%, #f0b445 40%, #5a380e 100%);
+    background: radial-gradient(ellipse at 50% 65%, #fffbe8 0%, #f6cf6e 42%, #a8741f 100%);
   }
   .transom {
     position: absolute; top: 0; left: 0; right: 0; height: 10px; z-index: 3;
-    background: linear-gradient(180deg, var(--brass-hi), var(--brass) 60%, #7a5412);
-    box-shadow: 0 2px 4px rgba(0,0,0,.5);
+    background: linear-gradient(180deg, var(--gold-hi), var(--gold) 60%, #7a5412);
+    box-shadow: 0 2px 4px rgba(0,0,0,.4);
   }
   .leaf {
     position: absolute; top: 0; bottom: 0; width: 50%;
     backface-visibility: hidden;
     transition: transform 1.5s cubic-bezier(.55, .05, .25, 1);
     background:
-      repeating-linear-gradient(90deg, rgba(0,0,0,.14) 0 2px, transparent 2px 9px),
-      linear-gradient(180deg, var(--wood-2), var(--wood));
+      repeating-linear-gradient(90deg, rgba(0,0,0,.12) 0 2px, transparent 2px 9px),
+      linear-gradient(180deg, #a02338, var(--maroon-2));
   }
-  .leaf.l { left: 0; transform-origin: left center; box-shadow: inset -14px 0 28px rgba(0,0,0,.5); border-right: 1px solid rgba(0,0,0,.6); }
-  .leaf.r { right: 0; transform-origin: right center; box-shadow: inset 14px 0 28px rgba(0,0,0,.5); }
+  .leaf.l { left: 0; transform-origin: left center; box-shadow: inset -14px 0 28px rgba(0,0,0,.4); border-right: 1px solid rgba(0,0,0,.5); }
+  .leaf.r { right: 0; transform-origin: right center; box-shadow: inset 14px 0 28px rgba(0,0,0,.4); }
   #door.open .leaf.l { transform: rotateY(100deg); }
   #door.open .leaf.r { transform: rotateY(-100deg); }
 
   /* Carved panels with a diamond lattice, brass strap and studs */
   .pnl {
-    position: absolute; left: 18%; right: 18%;
-    border: 2px solid var(--brass);
+    position: absolute; left: 17%; right: 17%;
+    border: 2px solid var(--gold);
     background:
-      linear-gradient(45deg, transparent 47%, rgba(226,169,59,.28) 48% 52%, transparent 53%) 0 0 / 16px 16px,
-      linear-gradient(-45deg, transparent 47%, rgba(226,169,59,.28) 48% 52%, transparent 53%) 0 0 / 16px 16px,
-      rgba(0,0,0,.22);
-    box-shadow: inset 0 0 0 5px var(--wood), inset 0 0 0 6px rgba(201,150,47,.5), 0 1px 0 rgba(255,255,255,.08);
+      linear-gradient(45deg, transparent 47%, rgba(243,213,138,.4) 48% 52%, transparent 53%) 0 0 / 14px 14px,
+      linear-gradient(-45deg, transparent 47%, rgba(243,213,138,.4) 48% 52%, transparent 53%) 0 0 / 14px 14px,
+      rgba(0,0,0,.14);
+    box-shadow: inset 0 0 0 4px var(--maroon-2), inset 0 0 0 5px rgba(243,213,138,.6);
   }
-  .pnl.t { top: 5%; height: 38%; border-radius: 60px 60px 0 0; }
-  .pnl.b { top: 54%; height: 38%; }
+  .pnl.t { top: 5%; height: 38%; border-radius: 999px 999px 0 0; }
+  .pnl.b { top: 55%; height: 37%; }
   .strap {
-    position: absolute; left: 0; right: 0; top: 46%; height: 14px;
-    background: linear-gradient(180deg, var(--brass-hi), var(--brass) 55%, #7a5412);
-    box-shadow: 0 2px 3px rgba(0,0,0,.5);
+    position: absolute; left: 0; right: 0; top: 46%; height: 12px;
+    background: linear-gradient(180deg, var(--gold-hi), var(--gold) 55%, #7a5412);
+    box-shadow: 0 2px 3px rgba(0,0,0,.4);
   }
   .strap::after {
     content: ""; position: absolute; inset: 0;
-    background: radial-gradient(circle at 50% 50%, #3b2508 0 1.5px, transparent 2px) 0 0 / 22px 14px;
+    background: radial-gradient(circle at 50% 50%, #4a2e08 0 1.5px, transparent 2px) 0 0 / 20px 12px;
   }
   .stud-col {
-    position: absolute; top: 3%; bottom: 3%; width: 14px;
-    background: radial-gradient(circle at 50% 50%, var(--brass-hi) 0 2px, var(--brass) 3px 5px, transparent 6px) 0 0 / 14px 40px repeat-y;
+    position: absolute; top: 3%; bottom: 3%; width: 12px;
+    background: radial-gradient(circle at 50% 50%, var(--gold-hi) 0 2px, var(--gold) 3px 5px, transparent 6px) 0 0 / 12px 36px repeat-y;
   }
-  .stud-col.a { left: 6px; }
-  .stud-col.b { right: 6px; }
+  .stud-col.a { left: 3px; }
+  .stud-col.b { right: 3px; }
   .ring {
-    position: absolute; top: 88%; width: 40px; height: 40px; margin-top: -20px;
-    border-radius: 50%; border: 5px solid var(--brass);
-    box-shadow: 0 2px 4px rgba(0,0,0,.6), inset 0 0 0 2px rgba(0,0,0,.25);
+    position: absolute; top: 87%; width: 34px; height: 34px; margin-top: -17px;
+    border-radius: 50%; border: 4px solid var(--gold);
+    box-shadow: 0 2px 4px rgba(0,0,0,.5), inset 0 0 0 2px rgba(0,0,0,.2);
   }
-  .leaf.l .ring { right: 20px; }
-  .leaf.r .ring { left: 20px; }
+  .leaf.l .ring { right: 14px; }
+  .leaf.r .ring { left: 14px; }
 
   /* Nameplate hung across the doors */
   .plaque {
-    position: absolute; left: 50%; top: 46%; z-index: 2;
-    width: calc(100% - 2.4rem); max-width: 21rem; transform: translate(-50%, -50%);
-    padding: 1.3rem 1rem 1.4rem; text-align: center;
-    display: grid; gap: .5rem; justify-items: center;
-    background: var(--ink); border: 2px solid var(--brass); border-radius: 6px;
-    box-shadow: 0 0 0 4px var(--ink), 0 0 0 5px var(--brass), 0 14px 30px rgba(0,0,0,.55);
+    position: absolute; left: 50%; top: 45%; z-index: 2;
+    width: calc(100% - 1.6rem); max-width: 17rem; transform: translate(-50%, -50%);
+    padding: 1.2rem .9rem 1.3rem; text-align: center;
+    display: grid; gap: .45rem; justify-items: center;
+    background: var(--card); border: 2px solid var(--gold); border-radius: 6px;
+    box-shadow: 0 0 0 4px var(--card), 0 0 0 5px var(--gold), 0 14px 30px rgba(60,10,20,.45);
     transition: opacity .6s, transform .6s;
   }
   .door-names {
-    font-family: var(--display); font-style: italic; color: var(--lotus);
+    font-family: var(--display); font-style: italic; color: var(--maroon);
     display: flex; flex-direction: column; align-items: center;
-    line-height: .95; font-size: clamp(2rem, 9vw, 3rem);
+    line-height: .98; font-size: clamp(1.9rem, 8.4vw, 2.7rem);
   }
-  .door-names .amp { font-size: .42em; color: var(--gold); font-style: normal; margin-block: .1em; }
-  .plaque .date-line { font-size: .85rem; }
+  .door-names .amp { font-size: .42em; color: var(--gold-d); font-style: normal; margin-block: .1em; }
+  .plaque .date-line { font-size: .78rem; letter-spacing: .22em; color: var(--ink); }
   button.btn { background: transparent; font-family: var(--body); cursor: pointer; }
   button.btn:disabled { cursor: default; }
+  .plaque .btn { background: var(--maroon); color: var(--card); margin-top: .3rem; padding: 0 1.3rem; }
+  .plaque .btn:hover { background: var(--maroon-2); color: var(--card); }
   #door.open .plaque { opacity: 0; transform: translate(-50%, -50%) scale(.9); }
 
-  /* Toran of marigold and mango leaves above the door */
+  /* Toran of marigold and mango leaves across the top of the screen */
   .toran {
-    position: absolute; top: -30px; left: -12px; right: -12px; height: 46px; z-index: 4; pointer-events: none;
-    border-top: 4px solid var(--brass);
+    position: absolute; left: 0; right: 0; z-index: 4; pointer-events: none;
+    top: env(safe-area-inset-top, 0px); height: 46px;
+    border-top: 4px solid var(--gold);
     transition: opacity .6s;
     background:
-      radial-gradient(circle at 50% 0, #f08a1c 0 15px, transparent 16px) 0 0 / 32px 34px repeat-x,
-      radial-gradient(circle at 50% 0, #2f7d46 0 10px, transparent 11px) 16px 14px / 32px 34px repeat-x;
+      radial-gradient(circle at 50% 0, #f08a1c 0 14px, transparent 15px) 0 0 / 30px 32px repeat-x,
+      radial-gradient(circle at 50% 0, #2f7d46 0 9px, transparent 10px) 15px 14px / 30px 32px repeat-x;
   }
   #door.open .toran { opacity: 0; }
 
   /* Steps and oil lamps */
   .step {
-    position: absolute; left: -5%; right: -5%; top: 100%; height: 14px;
-    background: linear-gradient(180deg, #8a8f86, #4a4f49); border-radius: 3px;
-    box-shadow: 0 8px 0 -2px #343833;
+    position: absolute; left: -4%; right: -4%; top: 100%; height: 12px;
+    background: linear-gradient(180deg, #d8c39a, #b49c6c); border-radius: 3px;
+    box-shadow: 0 6px 0 -2px #9a8458;
   }
-  .diya { position: absolute; top: 100%; width: 30px; height: 14px; transform: translateY(-100%); z-index: 5; }
-  .diya.l { left: -16px; }
-  .diya.r { right: -16px; }
+  .diya { position: absolute; top: 100%; width: 28px; height: 13px; transform: translateY(-100%); z-index: 5; }
+  .diya.l { left: -14px; }
+  .diya.r { right: -14px; }
   .diya::before {
-    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 14px;
-    border-radius: 0 0 30px 30px; background: linear-gradient(180deg, var(--brass-hi), var(--brass) 60%, #7a5412);
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 13px;
+    border-radius: 0 0 28px 28px; background: linear-gradient(180deg, var(--gold-hi), var(--gold) 60%, #7a5412);
   }
   .diya i {
-    position: absolute; bottom: 12px; left: 50%; width: 10px; height: 18px; margin-left: -5px;
+    position: absolute; bottom: 11px; left: 50%; width: 9px; height: 17px; margin-left: -4.5px;
     border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; transform-origin: 50% 100%;
     background: radial-gradient(ellipse at 50% 70%, #fff6c8 0 20%, #ffb62e 55%, #ff7a18 100%);
-    box-shadow: 0 0 14px 4px rgba(255,170,40,.55);
+    box-shadow: 0 0 12px 4px rgba(255,170,40,.55);
   }
   @keyframes flicker {
     0%, 100% { transform: scale(1, 1); }
@@ -282,6 +302,7 @@
   @media (max-width: 640px) {
     .pair, .event-grid, .venue-list { grid-template-columns: 1fr; }
     .couple, .events, .venues { padding-block: 3.5rem; }
+    .arch { max-width: 17rem; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -291,8 +312,8 @@
 </style>
 
 <div id="door" role="dialog" aria-label="Wedding invitation cover">
+  <div class="toran" aria-hidden="true"></div>
   <div class="scene">
-    <div class="toran" aria-hidden="true"></div>
     <div class="doorway">
       <div class="opening">
         <div class="fanlight">
@@ -327,6 +348,11 @@
   </div>
 </div>
 
+<button class="music" id="music" type="button" aria-pressed="true" aria-label="Mute music" hidden>
+  <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+  <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
+</button>
+
 <header class="hero">
   <!-- Replace each data-ph image by adding a src="your-image.jpg" attribute -->
   <img class="hero-img" data-ph="Hero photo, landscape" data-w="1600" data-h="1000" alt="">
@@ -343,9 +369,9 @@
     <h1 class="names" aria-label="Dr. Peram Raghavendra weds Dr. Mrudula Talluri">
       <span>Dr. Peram Raghavendra</span><span class="weds">weds</span><span>Dr. Mrudula Talluri</span>
     </h1>
-    <div class="date-line">Wednesday · 24 February 2027</div>
+    <div class="date-line">Wednesday · 24 February 2027 · 12:05 PM</div>
     <div class="venue-line">Sri Venkateswara Kalyana Mandapam, Hyderabad</div>
-    <div class="countdown" id="countdown" data-date="2027-02-24T09:45:00+05:30" aria-label="Time until the wedding">
+    <div class="countdown" id="countdown" data-date="2027-02-24T12:05:00+05:30" aria-label="Time until the wedding">
       <div class="count-cell"><b id="cd-d">–</b><span>Days</span></div>
       <div class="count-cell"><b id="cd-h">–</b><span>Hours</span></div>
       <div class="count-cell"><b id="cd-m">–</b><span>Minutes</span></div>
@@ -395,7 +421,7 @@
           <div class="month">February 2027</div>
           <div class="telugu">శుభ వివాహం</div>
           <h3>Wedding</h3>
-          <div class="time">9:45 AM · Sumuhurtham</div>
+          <div class="time">12:05 PM · Sumuhurtham</div>
           <address>Sri Venkateswara Kalyana Mandapam, Jubilee Hills, Hyderabad</address>
           <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Sri+Venkateswara+Kalyana+Mandapam+Hyderabad" target="_blank" rel="noopener">Directions</a>
         </article>
@@ -454,17 +480,116 @@
       if (img.getAttribute('src')) return;
       var w = +img.dataset.w || 800, h = +img.dataset.h || 600, label = img.dataset.ph;
       var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '">' +
-        '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4a45"/><stop offset="1" stop-color="#0d2624"/></linearGradient></defs>' +
+        '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e4bf"/><stop offset="1" stop-color="#e3c48c"/></linearGradient></defs>' +
         '<rect width="100%" height="100%" fill="url(#g)"/>' +
-        '<text x="50%" y="50%" fill="#e2a93b" font-family="Georgia,serif" font-size="' + Math.round(Math.min(w, h) / 14) + '" text-anchor="middle" dominant-baseline="middle">' + label + '</text></svg>';
+        '<text x="50%" y="50%" fill="#8c1d2f" font-family="Georgia,serif" font-size="' + Math.round(Math.min(w, h) / 14) + '" text-anchor="middle" dominant-baseline="middle">' + label + '</text></svg>';
       img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
     });
   })();
 
-  // Door cover: doors swing open, the view zooms through, then the page scrolls freely.
+  // Music. To use your own song, put its file next to this page and set MUSIC_URL, e.g. 'song.mp3'.
+  // With MUSIC_URL empty, a soft temple-style tune (drone plus bell plucks in raga Mohanam) is generated in the browser.
+  var MUSIC_URL = '';
+  var Music = (function () {
+    var on = false, started = false, audio = null, ctx = null, master = null, wet = null, timer = null;
+    var next = 0, step = 4, count = 0;
+    var BASE = 261.63;                                   // Sa
+    var SCALE = [-12, -10, -8, -5, -3, 0, 2, 4, 7, 9, 12, 14, 16, 19]; // Mohanam: Sa Re Ga Pa Dha, semitones from Sa
+    var SA = [0, 5, 10];                                 // positions of Sa in SCALE
+
+    function impulse(c) {
+      var len = c.sampleRate * 2.4, buf = c.createBuffer(2, len, c.sampleRate);
+      for (var ch = 0; ch < 2; ch++) {
+        var d = buf.getChannelData(ch);
+        for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6);
+      }
+      return buf;
+    }
+    function pluck(freq, t, dur) {
+      var g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.2, t + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur * 1.9);
+      var o1 = ctx.createOscillator(); o1.type = 'triangle'; o1.frequency.value = freq;
+      var o2 = ctx.createOscillator(); o2.type = 'sine'; o2.frequency.value = freq * 2.01;
+      var g2 = ctx.createGain(); g2.gain.value = 0.35;
+      o1.connect(g); o2.connect(g2); g2.connect(g);
+      g.connect(master); g.connect(wet);
+      o1.start(t); o2.start(t); o1.stop(t + dur * 2); o2.stop(t + dur * 2);
+    }
+    function schedule() {
+      while (next < ctx.currentTime + 0.9) {
+        var beat = 0.6;
+        var roll = Math.random();
+        var move = roll < 0.3 ? 0 : roll < 0.65 ? 1 : roll < 0.9 ? -1 : (Math.random() < .5 ? 2 : -2);
+        step = Math.max(2, Math.min(SCALE.length - 1, step + move));
+        count++;
+        if (count % 9 === 0) {                           // phrase end: settle on Sa
+          var best = SA[0];
+          SA.forEach(function (p) { if (Math.abs(p - step) < Math.abs(best - step)) best = p; });
+          step = best;
+        }
+        var len = Math.random() < 0.65 ? beat : beat * 2;
+        if (Math.random() > 0.12) pluck(BASE * Math.pow(2, SCALE[step] / 12), next, len);
+        next += len;
+      }
+    }
+    function drone() {
+      var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 520;
+      var g = ctx.createGain(); g.gain.value = 0.06;
+      [[65.41, 'sine', 1], [130.81, 'triangle', 0.7], [196, 'triangle', 0.45]].forEach(function (p) {
+        var o = ctx.createOscillator(); o.type = p[1]; o.frequency.value = p[0];
+        var og = ctx.createGain(); og.gain.value = p[2];
+        o.connect(og); og.connect(lp); o.start();
+      });
+      lp.connect(g); g.connect(master);
+    }
+    function init() {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      ctx = new AC();
+      master = ctx.createGain(); master.gain.value = 0.0001; master.connect(ctx.destination);
+      var conv = ctx.createConvolver(); conv.buffer = impulse(ctx);
+      wet = ctx.createGain(); wet.gain.value = 0.5; wet.connect(conv); conv.connect(master);
+      drone();
+      next = ctx.currentTime + 0.3;
+      timer = setInterval(schedule, 250);
+      return true;
+    }
+    function fade(to) {
+      if (!master) return;
+      master.gain.cancelScheduledValues(ctx.currentTime);
+      master.gain.setTargetAtTime(to, ctx.currentTime, 0.6);
+    }
+    function play() {
+      on = true;
+      if (MUSIC_URL) {
+        if (!audio) { audio = new Audio(MUSIC_URL); audio.loop = true; }
+        var p = audio.play(); if (p && p.catch) p.catch(function () {});
+      } else {
+        if (!started) { started = true; if (!init()) return; }
+        if (ctx.state === 'suspended') ctx.resume();
+        fade(0.55);
+      }
+    }
+    function pause() {
+      on = false;
+      if (audio) audio.pause();
+      if (ctx) { fade(0.0001); setTimeout(function () { if (!on && ctx.state === 'running') ctx.suspend(); }, 1500); }
+    }
+    document.addEventListener('visibilitychange', function () {
+      if (!on) return;
+      if (document.hidden) { if (audio) audio.pause(); if (ctx) ctx.suspend(); }
+      else { if (audio) { var p = audio.play(); if (p && p.catch) p.catch(function () {}); } if (ctx) ctx.resume(); }
+    });
+    return { play: play, pause: pause, isOn: function () { return on; } };
+  })();
+
+  // Door cover: doors swing open, the view zooms through, music starts, then the page scrolls freely.
   (function () {
     var door = document.getElementById('door');
     var btn = document.getElementById('door-open');
+    var mbtn = document.getElementById('music');
     var root = document.documentElement;
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     root.classList.add('locked');
@@ -472,15 +597,22 @@
     btn.addEventListener('click', function () {
       door.classList.add('open');
       btn.disabled = true;
+      try { Music.play(); } catch (e) {}
+      mbtn.hidden = false;
+      mbtn.setAttribute('aria-pressed', 'true');
       setTimeout(function () {
         door.hidden = true;
         root.classList.remove('locked');
         window.scrollTo(0, 0);
       }, reduce ? 50 : 2700);
     });
+    mbtn.addEventListener('click', function () {
+      if (Music.isOn()) { Music.pause(); mbtn.setAttribute('aria-pressed', 'false'); mbtn.setAttribute('aria-label', 'Play music'); }
+      else { Music.play(); mbtn.setAttribute('aria-pressed', 'true'); mbtn.setAttribute('aria-label', 'Mute music'); }
+    });
   })();
 
-  // Countdown to the wedding muhurtham.
+  // Countdown to the wedding muhurtham, 24 February 2027, 12:05 PM IST.
   (function () {
     var box = document.getElementById('countdown');
     var target = new Date(box.dataset.date).getTime();
