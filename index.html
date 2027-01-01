@@ -180,7 +180,7 @@ html.locked,html.locked body{overflow:hidden}
   <div class="zari" aria-hidden="true"></div>
 </div>
 
-<button class="btn" id="music" type="button" hidden>Music off</button>
+<button class="btn" id="music" type="button" hidden>Music</button>
 
 <header class="hero">
   <canvas id="petals" aria-hidden="true"></canvas>
@@ -423,7 +423,7 @@ var RSVP_WHATSAPP = '';
     playing = on;
     clearInterval(timer);
     if (on) { ctx = ctx || new AC(); ctx.resume(); timer = setInterval(pluck, 550); }
-    mbtn.textContent = on ? 'Music off' : 'Music on';
+    mbtn.textContent = on ? 'Music' : 'Music';
   }
   document.documentElement.classList.add('locked');
   openBtn.addEventListener('click', function () {
