@@ -264,6 +264,7 @@ html.locked,html.locked body{overflow:hidden}
   <div class="zari" aria-hidden="true"></div>
 </div>
 
+<audio id="song" src="song.mp3" loop preload="metadata"></audio>
 <button class="btn" id="music" type="button" aria-label="Music on or off" aria-pressed="true" hidden>♫</button>
 
 <header class="hero">
@@ -495,35 +496,33 @@ var RSVP_WHATSAPP = '';
   })();
 })();
 
-// Door opening and built-in music (Raga Mohanam)
+// Door opening and song.mp3 playback
 (function () {
   var door = document.getElementById('door'), openBtn = document.getElementById('open'), mbtn = document.getElementById('music');
-  var ctx, timer, playing = false, step = 5;
-  var notes = [196, 220, 261.63, 293.66, 329.63, 392, 440, 523.25, 587.33, 659.25];
-  function pluck() {
-    step = Math.max(0, Math.min(notes.length - 1, step + Math.floor(Math.random() * 5) - 2));
-    var t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
-    o.type = 'triangle'; o.frequency.value = notes[step];
-    g.gain.setValueAtTime(.0001, t);
-    g.gain.exponentialRampToValueAtTime(.16, t + .02);
-    g.gain.exponentialRampToValueAtTime(.0001, t + 1.4);
-    o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 1.5);
+  var song = document.getElementById('song');
+  var playing = false;
+  function syncBtn() {
+    mbtn.setAttribute('aria-pressed', String(playing));
+    mbtn.style.opacity = playing ? 1 : .6;
   }
   function setMusic(on) {
-    var AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    playing = on;
-    clearInterval(timer);
-    if (on) { ctx = ctx || new AC(); ctx.resume(); timer = setInterval(pluck, 550); }
-    mbtn.setAttribute('aria-pressed', String(on));
-    mbtn.style.opacity = on ? 1 : .6;
+    if (on) {
+      var p = song.play();
+      playing = true;
+      syncBtn();
+      if (p && p.catch) p.catch(function () { playing = false; syncBtn(); });
+    } else {
+      song.pause();
+      playing = false;
+      syncBtn();
+    }
   }
   document.documentElement.classList.add('locked');
   openBtn.addEventListener('click', function () {
     door.classList.add('open');
     openBtn.disabled = true;
+    mbtn.hidden = false;
     setMusic(true);
-    mbtn.hidden = !(window.AudioContext || window.webkitAudioContext);
     setTimeout(function () {
       door.hidden = true;
       door.style.display = 'none';
@@ -532,9 +531,10 @@ var RSVP_WHATSAPP = '';
     }, 1150);
   });
   mbtn.addEventListener('click', function () { setMusic(!playing); });
+  song.addEventListener('pause', function () { playing = false; syncBtn(); });
+  song.addEventListener('play', function () { playing = true; syncBtn(); });
   document.addEventListener('visibilitychange', function () {
-    if (!ctx || !playing) return;
-    if (document.hidden) ctx.suspend(); else ctx.resume();
+    if (document.hidden && playing) song.pause();
   });
 })();
 </script>
